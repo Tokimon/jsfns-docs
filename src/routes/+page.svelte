@@ -33,18 +33,20 @@
 		align-items: center;
 		justify-content: center;
 		gap: 8px;
-		border: 1px solid #444;
-		border-radius: 4px;
+		border: 1px solid var(--border-color);
+		border-radius: 0.5rem;
+		background: var(--card-bg-color);
+		box-shadow: var(--card-shadow);
 		height: 100px;
 		width: 100px;
 		font-size: 20px;
 		font-weight: 600;
 		text-decoration: none;
-		transition: background-color 0.2s;
-		color: white;
+		transition: var(--card-transition);
+		color: var(--text-color);
 
 		& small {
-			color: green;
+			color: var(--highlight-contrast);
 			font-size: 10px;
 			position: absolute;
 			translate: 0 -130%;
@@ -56,9 +58,13 @@
 		}
 
 		&:hover,
-		&:focus {
-			background: var(--focus-color);
-			color: white;
+		&:focus-visible {
+			text-decoration: none;
+			/* Small boxes need a bigger lift to read as floating */
+			scale: calc(1 + (var(--card-float-scale) - 1) * 3);
+			background: var(--card-hover-bg-color);
+			border-color: var(--highlight);
+			box-shadow: var(--card-shadow-float);
 
 			& small {
 				opacity: 1;

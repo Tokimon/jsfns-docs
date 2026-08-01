@@ -1,35 +1,46 @@
 :root {
-	--theme-color: oklch(0.65 0.09 180);
-	--base-ambiance-color: oklch(0.1 0.04 230);
+	color-scheme: dark;
 
-	--body-bg-color: var(--base-ambiance-color);
-	--module-bg-color: oklch(from var(--base-ambiance-color) 0.23 c h);
-	--overlay-bg: oklch(from var(--base-ambiance-color) 0.5 0.06 h);
-	--header-bg-color: oklch(from var(--base-ambiance-color) 0.29 c h);
-	--card-bg-color: oklch(from var(--base-ambiance-color) 0.32 0.035 h);
+	/* Surfaces: a mid-dark slate, light enough that dark shadows still read on it */
+	--dark-1: oklch(26% 0.018 265);
+	--dark-2: oklch(31% 0.022 265);
+	--dark-3: oklch(35% 0.025 265);
+	--dark-4: oklch(39% 0.028 265);
 
-	--foldable-color: #cc7000;
-	--property-color: hotpink;
-	--link-color: oklch(from var(--theme-color) calc(l - 0.2) c h);
-	--focus-color: var(--theme-color);
-	--hover-color: oklch(from var(--theme-color) calc(l + 0.4) c h);
-	--border-color: oklch(from var(--theme-color) 0.5 0.06 h);
-	--text-color: whitesmoke;
-	--text-neutral-color: oklch(0.6 0 0);
+	--highlight: oklch(68% 0.13 195);
+	--highlight-dark: oklch(from var(--highlight) 32% c h);
+	--highlight-contrast: oklch(from var(--highlight) 84% c h);
+
+	--gray: oklch(44% 0.025 265);
+	--light-gray: oklch(80% 0.015 265);
+	--white: oklch(95% 0.005 265);
+
+	--header-bg-color: var(--dark-2);
+	--body-bg-color: var(--dark-1);
+	--card-bg-color: var(--dark-3);
+	--card-hover-bg-color: var(--dark-4);
+	--border-color: var(--gray);
+	--focus-color: var(--highlight);
+
+	--text-color: var(--white);
+	--text-neutral-color: var(--light-gray);
+
+	--link-color: var(--highlight-contrast);
+
+	/* Floating card effect */
+	--card-shadow: 0 1px 3px oklch(0% 0 0 / 0.35), 0 2px 8px -2px oklch(0% 0 0 / 0.25);
+	--card-shadow-float:
+		0 1.4rem 2.5rem -0.8rem oklch(0% 0 0 / 0.6), 0 0.5rem 1rem -0.4rem oklch(0% 0 0 / 0.4),
+		0 0 1.5rem -0.4rem oklch(from var(--highlight) l c h / 0.3);
+	--card-float-scale: 1.02;
+	--card-transition:
+		scale 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms ease-out,
+		border-color 200ms ease-out, background-color 200ms ease-out;
 
 	font-family:
-		Arial,
-		-apple-system,
-		BlinkMacSystemFont,
-		'Segoe UI',
-		Roboto,
-		Oxygen,
-		Ubuntu,
-		Cantarell,
-		'Open Sans',
-		'Helvetica Neue',
-		sans-serif;
-	font-size: 14px;
+		Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+		'Open Sans', 'Helvetica Neue', sans-serif;
+	font-size: 0.9rem;
 }
 
 body {
@@ -54,8 +65,46 @@ a {
 	transition: color 150ms linear;
 
 	&:hover,
-	&:focus {
-		color: var(--focus-color);
+	&:focus-visible {
+		outline: none;
+		text-decoration-line: underline;
+	}
+}
+
+button {
+	background: transparent;
+	border: none;
+	color: inherit;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+/* Card <-> module page morph (names are set in src/lib/utils/module-transition.ts) */
+::view-transition-group(module-detail) {
+	animation-duration: 350ms;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Keep both snapshots inside the morphing box, top-aligned, instead of spilling out */
+::view-transition-image-pair(module-detail) {
+	overflow: clip;
+	border-radius: 0.5rem;
+}
+
+::view-transition-old(module-detail),
+::view-transition-new(module-detail) {
+	animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--card-float-scale: 1;
 	}
 }
 
@@ -63,6 +112,7 @@ a {
 	scrollbar-width: thin;
 	scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 	scroll-behavior: smooth;
+	box-sizing: border-box;
 }
 
 *::-webkit-scrollbar {

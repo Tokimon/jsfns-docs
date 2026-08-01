@@ -1,9 +1,14 @@
 <script lang="ts">
-	import CloseIcon from '$lib/components/icons/close-icon.svelte';
+	import CloseIcon from '#lib/components/icons/close-icon.svelte';
 
-	type Props = { search: string; style: string };
+	type Props = {
+		search: string;
+		style: string;
+		/** Called when ArrowDown is pressed in the field, e.g. to move focus to the results */
+		onarrowdown?: () => void;
+	};
 	// eslint-disable-next-line prefer-const
-	let { style, search = $bindable() }: Props = $props();
+	let { style, search = $bindable(), onarrowdown }: Props = $props();
 
 	let inputEl: HTMLInputElement;
 
@@ -14,6 +19,12 @@
 	function onInputKeydown(e: KeyboardEvent) {
 		const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
 		if (hasModifier || !inputEl) return;
+
+		if (e.key === 'ArrowDown' && onarrowdown && !e.shiftKey) {
+			e.preventDefault();
+			onarrowdown();
+			return;
+		}
 
 		const isDelete = e.key === 'Delete';
 		const isEscape = e.key === 'Escape';
@@ -57,7 +68,7 @@
 	</kbd>
 
 	<button class="clear-filter" onclick={clearFilter} aria-label="clear filter">
-		<CloseIcon style="fill: var(--focus-color);" />
+		<CloseIcon style="fill: currentColor;" />
 	</button>
 </label>
 
@@ -66,7 +77,7 @@
 		display: grid;
 		grid-template-columns: 1fr auto;
 		align-items: center;
-		border: 1px solid var(--border-color);
+		border: 1px solid var(--highlight);
 		border-radius: 0.5rem;
 		align-items: center;
 		min-width: 20rem;
@@ -91,7 +102,7 @@
 		kbd {
 			pointer-events: none;
 			font-size: 1rem;
-			color: var(--focus-color);
+			color: var(--highlight-contrast);
 			padding: 0 0.5em;
 			grid-column: 2/2;
 			grid-row: 1/1;
@@ -110,6 +121,7 @@
 			justify-self: end;
 			width: 2rem;
 			height: 2rem;
+			color: var(--highlight-contrast);
 		}
 
 		&:has(input:placeholder-shown),
@@ -121,7 +133,7 @@
 		}
 
 		&:focus-within {
-			border-color: var(--hover-color);
+			border-color: var(--highlight-contrast);
 			kbd {
 				opacity: 0;
 			}

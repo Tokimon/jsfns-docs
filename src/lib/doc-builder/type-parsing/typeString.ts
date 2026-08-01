@@ -1,5 +1,5 @@
 import type { JSONOutput } from 'typedoc';
-import { logFullObject } from '$lib/doc-builder/utils/log.js';
+import { logFullObject } from '#lib/doc-builder/utils/log.js';
 import { buildArray } from './buildArray.js';
 import { buildConditional } from './buildConditional.js';
 import { buildIndexedAccess } from './buildIndexedAccess.js';

@@ -1,5 +1,5 @@
 <script>
-	import '$lib/css/global.css';
+	import '#lib/css/global.css';
 	const { children } = $props();
 </script>
 

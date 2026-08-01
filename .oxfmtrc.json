@@ -5,5 +5,5 @@
 	"semi": true,
 	"trailingComma": "all",
 	"svelte": true,
-	"ignorePatterns": ["docs/**"]
+	"ignorePatterns": ["docs/**", "src/lib/data/**/*.json"]
 }
