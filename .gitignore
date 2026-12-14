@@ -132,3 +132,6 @@ dist
 # SvelteKit
 .svelte-kit
 
+# Claude
+.claude
+
