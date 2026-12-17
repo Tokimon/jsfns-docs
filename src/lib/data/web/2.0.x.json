@@ -5,11 +5,11 @@
       "functions": [
         {
           "name": "addClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">addClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to add class names to\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Class name(s) to add\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">addClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to add class names to\">elm</span>: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\" title=\"Class name(s) to add\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element",
+              "type": "Element | null",
               "optional": false,
               "description": "HTML ELement to add class names to"
             },
@@ -20,7 +20,7 @@
               "description": "Class name(s) to add"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Adds one or multiple class names to a DOM element</p>",
           "comment": "<p>Adds one or multiple class names to a DOM element</p>\n",
           "examples": [
@@ -37,7 +37,7 @@
       "functions": [
         {
           "name": "append",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">append</span>(<span class=\"hljs-attr\" title=\"The DOM element to append to\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to append to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">append</span>(<span class=\"hljs-attr\" title=\"The DOM element to append to\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to append to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -52,7 +52,7 @@
               "description": "DOM element or HTML (or selector) to append to insert"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Append DOM element or plain HTML to the end of a given DOM element</p>",
           "comment": "<p>Append DOM element or plain HTML to the end of a given DOM element</p>\n",
           "examples": [
@@ -69,7 +69,7 @@
       "functions": [
         {
           "name": "attr",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">attr</span>(<span class=\"hljs-attr\" title=\"The DOM element to fetch/set the attribute from\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Name of the attribute to handle\">attrName</span>: <span class=\"hljs-built_in\">string</span>, <span class=\"hljs-attr\" title=\"Value to insert into the attribute\">value</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">boolean</span>): <span class=\"hljs-built_in\">string</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">attr</span>(<span class=\"hljs-attr\" title=\"The DOM element to fetch/set the attribute from\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Name of the attribute to handle\">attrName</span>: <span class=\"hljs-built_in\">string</span>, <span class=\"hljs-attr\" title=\"Value to insert into the attribute\">value</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">boolean</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -85,12 +85,12 @@
             },
             {
               "name": "value",
-              "type": "string | number | boolean",
+              "type": "string | number | boolean | null",
               "optional": true,
               "description": "Value to insert into the attribute"
             }
           ],
-          "returnType": "string",
+          "returnType": "string | null",
           "summary": "<p>Get/set the value of an attribute on a given DOM element</p>",
           "comment": "<p>Get/set the value of an attribute on a given DOM element</p>\n",
           "examples": [
@@ -143,9 +143,11 @@
             }
           ],
           "returnType": "Element[]",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Find the children of a given DOM element and return it as an Array</p>",
+          "comment": "<p>Find the children of a given DOM element and return it as an Array</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">children</span>(someDiv);\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : List of found child DOM elements</p>\n",
           "typesMarkdown": ""
@@ -183,11 +185,11 @@
       "functions": [
         {
           "name": "contentBoxSize",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">contentBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">contentBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
           "params": [
             {
               "name": "element",
-              "type": "Document | GeneralWindow | HTMLElement",
+              "type": "HTMLElement | GeneralWindow | Document",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -209,11 +211,11 @@
       "functions": [
         {
           "name": "contentSize",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">contentSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">contentSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
           "params": [
             {
               "name": "element",
-              "type": "Document | GeneralWindow | HTMLElement",
+              "type": "HTMLElement | GeneralWindow | Document",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -315,7 +317,7 @@
         },
         {
           "name": "css",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">css</span>(<span class=\"hljs-attr\" title=\"DOM element to get/set the style on\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span>, <span class=\"hljs-attr\" title=\"Style property name\">property</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">css</span>(<span class=\"hljs-attr\" title=\"DOM element to get/set the style on\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span>, <span class=\"hljs-attr\" title=\"Style property name\">property</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -330,7 +332,7 @@
               "description": "Style property name"
             }
           ],
-          "returnType": "string | number",
+          "returnType": "string | number | null",
           "summary": "<p>Gets a given inline style property on a DOM element.<br>Return values that are pure numbers or pixel values will be converted to pure number first</p>",
           "comment": "<p>Gets a given inline style property on a DOM element.<br>Return values that are pure numbers or pixel values will be converted to pure number first</p>\n",
           "examples": [
@@ -369,7 +371,7 @@
         },
         {
           "name": "css",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">css</span>(<span class=\"hljs-attr\" title=\"DOM element to get/set the style on\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span>, <span class=\"hljs-attr\" title=\"Style property name\">property</span>: <span class=\"hljs-built_in\">string</span>, <span class=\"hljs-attr\" title=\"The new value\">value</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span>): <span class=\"hljs-title class_\">CSSStyleDeclaration</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">css</span>(<span class=\"hljs-attr\" title=\"DOM element to get/set the style on\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span>, <span class=\"hljs-attr\" title=\"Style property name\">property</span>: <span class=\"hljs-built_in\">string</span>, <span class=\"hljs-attr\" title=\"The new value\">value</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">CSSStyleDeclaration</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -385,7 +387,7 @@
             },
             {
               "name": "value",
-              "type": "string | number",
+              "type": "string | number | null",
               "optional": false,
               "description": "The new value"
             }
@@ -549,7 +551,7 @@
       "functions": [
         {
           "name": "find",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">find</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The selector to use\">selector</span>: <span class=\"hljs-built_in\">string</span>): T | T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">find</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The selector to use\">selector</span>: <span class=\"hljs-built_in\">string</span>): T | T[] | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "selector",
@@ -558,7 +560,7 @@
               "description": "The selector to use"
             }
           ],
-          "returnType": "T | T[]",
+          "returnType": "T | T[] | null",
           "typeParameters": "<T extends HTMLElement>",
           "summary": "<p>Find elements by a given selector. The selector will be lightly analyzed to determine<br>the appropriate <code>findByXX</code> function. This should be faster than just running querySelector(All)<br>to find elements.</p>",
           "comment": "<p>Find elements by a given selector. The selector will be lightly analyzed to determine<br>the appropriate <code>findByXX</code> function. This should be faster than just running querySelector(All)<br>to find elements.</p>\n",
@@ -571,11 +573,11 @@
         },
         {
           "name": "find",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">find</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\" title=\"The selector to use\">selector</span>: <span class=\"hljs-built_in\">string</span>): T | T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">find</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span>&gt;, <span class=\"hljs-attr\" title=\"The selector to use\">selector</span>: <span class=\"hljs-built_in\">string</span>): T | T[] | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Maybe<Document | HTMLElement>",
+              "type": "Maybe<HTMLElement | Document>",
               "optional": false,
               "description": "The DOM element to start the search from"
             },
@@ -586,7 +588,7 @@
               "description": "The selector to use"
             }
           ],
-          "returnType": "T | T[]",
+          "returnType": "T | T[] | null",
           "typeParameters": "<T extends HTMLElement>",
           "summary": "<p>Find elements by a given selector from a given element. The selector will be lightly analyzed to determine<br>the appropriate <code>findByXX</code> function. This should be faster than just running querySelector(All)<br>to find elements.</p>",
           "comment": "<p>Find elements by a given selector from a given element. The selector will be lightly analyzed to determine<br>the appropriate <code>findByXX</code> function. This should be faster than just running querySelector(All)<br>to find elements.</p>\n",
@@ -626,11 +628,11 @@
         },
         {
           "name": "findByClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByClass</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\" title=\"Class name(s) to find elements by\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByClass</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span>&gt;, <span class=\"hljs-attr\" title=\"Class name(s) to find elements by\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Maybe<Document | HTMLElement>",
+              "type": "Maybe<HTMLElement | Document>",
               "optional": false,
               "description": "The DOM element to start the search from"
             },
@@ -659,7 +661,7 @@
       "functions": [
         {
           "name": "findById",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findById</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"ID to find the element by\">id</span>: <span class=\"hljs-built_in\">string</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findById</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"ID to find the element by\">id</span>: <span class=\"hljs-built_in\">string</span>): T | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "id",
@@ -668,7 +670,7 @@
               "description": "ID to find the element by"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | null",
           "typeParameters": "<T extends HTMLElement>",
           "summary": "<p>Find a DOM element with the given ID</p>",
           "comment": "<p>Find a DOM element with the given ID</p>\n",
@@ -735,11 +737,11 @@
       "functions": [
         {
           "name": "findByQuery",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\" title=\"CSS selector to find elements by\">queries</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span>&gt;, <span class=\"hljs-attr\" title=\"CSS selector to find elements by\">queries</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Maybe<Document | HTMLElement>",
+              "type": "Maybe<HTMLElement | Document>",
               "optional": false,
               "description": "The DOM element to start the search from"
             },
@@ -785,11 +787,11 @@
         },
         {
           "name": "findOneByQuery",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findOneByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\" title=\"CSS selector to find elements by\">query</span>: <span class=\"hljs-built_in\">string</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findOneByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span>&gt;, <span class=\"hljs-attr\" title=\"CSS selector to find elements by\">query</span>: <span class=\"hljs-built_in\">string</span>): T | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Maybe<Document | HTMLElement>",
+              "type": "Maybe<HTMLElement | Document>",
               "optional": false,
               "description": "The DOM element to start the search from"
             },
@@ -800,7 +802,7 @@
               "description": "CSS selector to find elements by"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | null",
           "typeParameters": "<T extends HTMLElement>",
           "summary": "<p>Find first elements matching a given CSS selector from a given element</p>",
           "comment": "<p>Find first elements matching a given CSS selector from a given element</p>\n",
@@ -813,7 +815,7 @@
         },
         {
           "name": "findOneByQuery",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findOneByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"CSS selector to find elements by\">query</span>: <span class=\"hljs-built_in\">string</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findOneByQuery</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"CSS selector to find elements by\">query</span>: <span class=\"hljs-built_in\">string</span>): T | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "query",
@@ -822,7 +824,7 @@
               "description": "CSS selector to find elements by"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | null",
           "typeParameters": "<T extends HTMLElement>",
           "summary": "<p>Find first elements matching a given CSS selector</p>",
           "comment": "<p>Find first elements matching a given CSS selector</p>\n",
@@ -862,11 +864,11 @@
         },
         {
           "name": "findByTagName",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByTagName</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\" title=\"Tag name to find the elements by\">tagNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">findByTagName</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">HTMLElement</span>&gt;(<span class=\"hljs-attr\" title=\"The DOM element to start the search from\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span>&gt;, <span class=\"hljs-attr\" title=\"Tag name to find the elements by\">tagNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): T[]\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Maybe<Document | HTMLElement>",
+              "type": "Maybe<HTMLElement | Document>",
               "optional": false,
               "description": "The DOM element to start the search from"
             },
@@ -895,16 +897,16 @@
       "functions": [
         {
           "name": "getCurrentDocument",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getCurrentDocument</span>(<span class=\"hljs-attr\" title=\"The node to determine the document from\">node</span>: <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span>): <span class=\"hljs-title class_\">Document</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getCurrentDocument</span>(<span class=\"hljs-attr\" title=\"The node to determine the document from\">node</span>: <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "node",
-              "type": "Node | Document | GeneralWindow",
+              "type": "GeneralWindow | Document | Node | null",
               "optional": false,
               "description": "The node to determine the document from"
             }
           ],
-          "returnType": "Document",
+          "returnType": "Document | null",
           "summary": "<p>Determines the relevant owner <code>document</code> object from a give node</p>",
           "comment": "<p>Determines the relevant owner <code>document</code> object from a give node</p>\n",
           "examples": [
@@ -921,16 +923,16 @@
       "functions": [
         {
           "name": "getCurrentWindow",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getCurrentWindow</span>(<span class=\"hljs-attr\" title=\"The node to determine the window from\">node</span>: <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span>): <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getCurrentWindow</span>(<span class=\"hljs-attr\" title=\"The node to determine the window from\">node</span>: <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "node",
-              "type": "Node | Document | GeneralWindow",
+              "type": "GeneralWindow | Document | Node | null",
               "optional": false,
               "description": "The node to determine the window from"
             }
           ],
-          "returnType": "GeneralWindow",
+          "returnType": "GeneralWindow | null",
           "summary": "<p>Determines the relevant owner <code>window</code> object from a give node</p>",
           "comment": "<p>Determines the relevant owner <code>window</code> object from a give node</p>\n",
           "examples": [
@@ -947,11 +949,11 @@
       "functions": [
         {
           "name": "hasClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hasClass</span>(<span class=\"hljs-attr\" title=\"DOM element to test\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Class names to test\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\" title=\"Test if at least one class name exist\">any</span>?: <span class=\"hljs-built_in\">boolean</span>): <span class=\"hljs-built_in\">boolean</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hasClass</span>(<span class=\"hljs-attr\" title=\"DOM element to test\">elm</span>: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\" title=\"Class names to test\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\" title=\"Test if at least one class name exist\">any</span>?: <span class=\"hljs-built_in\">boolean</span>): <span class=\"hljs-built_in\">boolean</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element",
+              "type": "Element | null",
               "optional": false,
               "description": "DOM element to test"
             },
@@ -1091,11 +1093,11 @@
       "functions": [
         {
           "name": "innerSize",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">innerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">innerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
           "params": [
             {
               "name": "element",
-              "type": "Document | GeneralWindow | HTMLElement",
+              "type": "HTMLElement | GeneralWindow | Document",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -1143,7 +1145,7 @@
       "functions": [
         {
           "name": "insertAfter",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">insertAfter</span>(<span class=\"hljs-attr\" title=\"The DOM element to insert elements after\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">insertAfter</span>(<span class=\"hljs-attr\" title=\"The DOM element to insert elements after\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -1158,7 +1160,7 @@
               "description": "DOM element or HTML (or selector) to insert"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Inserts DOM element or plain HTML after a given DOM element<br>(not possible for detached elements or the <html> element)</p>",
           "comment": "<p>Inserts DOM element or plain HTML after a given DOM element<br>(not possible for detached elements or the <html> element)</p>\n",
           "examples": [
@@ -1175,7 +1177,7 @@
       "functions": [
         {
           "name": "insertBefore",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">insertBefore</span>(<span class=\"hljs-attr\" title=\"The DOM element to insert elements before\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">insertBefore</span>(<span class=\"hljs-attr\" title=\"The DOM element to insert elements before\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to insert\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -1190,7 +1192,7 @@
               "description": "DOM element or HTML (or selector) to insert"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Inserts DOM element or plain HTML before a given DOM element<br>(not possible for detached elements or the <html> element)</p>",
           "comment": "<p>Inserts DOM element or plain HTML before a given DOM element<br>(not possible for detached elements or the <html> element)</p>\n",
           "examples": [
@@ -1275,9 +1277,11 @@
             }
           ],
           "returnType": "boolean (obj is Blob)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given object a Blob object</p>",
+          "comment": "<p>Is the given object a Blob object</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isBlob</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Blob</span>()) <span class=\"hljs-comment\">// --&gt; true</span>\n\n<span class=\"hljs-title function_\">isBlob</span>(<span class=\"hljs-string\">&#x27;blob&#x27;</span>) <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Is it a Blob object or not</p>\n",
           "typesMarkdown": ""
@@ -1351,9 +1355,11 @@
             }
           ],
           "returnType": "boolean",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given object a DOM node that can contain child DOM nodes</p>",
+          "comment": "<p>Is the given object a DOM node that can contain child DOM nodes</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-property\">documentElement</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-property\">body</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-title function_\">getElementById</span>(<span class=\"hljs-string\">&#x27;my-elm&#x27;</span>)) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-title function_\">createDocumentFragment</span>()) <span class=\"hljs-comment\">// --&gt; true</span>\n\n<span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>) <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">isDOMContainer</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-title function_\">createTextNode</span>(<span class=\"hljs-string\">&#x27;&#x27;</span>)) <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Is it a DOM container or not</p>\n",
           "typesMarkdown": ""
@@ -1479,9 +1485,11 @@
             }
           ],
           "returnType": "boolean (obj is EventTarget)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given object a viable event target (implements the addEventListener function)</p>",
+          "comment": "<p>Is the given object a viable event target (implements the addEventListener function)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isEventTarget</span>(<span class=\"hljs-variable language_\">window</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isEventTarget</span>(<span class=\"hljs-variable language_\">document</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isEventTarget</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-property\">documentElement</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isEventTarget</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-property\">body</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isEventTarget</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">XMLHttpRequest</span>()) <span class=\"hljs-comment\">// --&gt; true</span>\n\n<span class=\"hljs-title function_\">isEventTarget</span>({}) <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Is it an Event Target or not</p>\n",
           "typesMarkdown": ""
@@ -1571,11 +1579,11 @@
       "functions": [
         {
           "name": "marginBoxSize",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">marginBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">marginBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
           "params": [
             {
               "name": "element",
-              "type": "Document | GeneralWindow | HTMLElement",
+              "type": "HTMLElement | GeneralWindow | Document",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -1781,11 +1789,11 @@
       "functions": [
         {
           "name": "outerSize",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">outerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">outerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"Size\">Size</span>\n</code></pre>",
           "params": [
             {
               "name": "element",
-              "type": "Document | GeneralWindow | HTMLElement",
+              "type": "HTMLElement | GeneralWindow | Document",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -1831,11 +1839,11 @@
       "functions": [
         {
           "name": "position",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">position</span>(<span class=\"hljs-attr\" title=\"The DOM element to find the position of\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span>): <span class=\"hljs-title class_\" data-custom-type=\"PositionData\">PositionData</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">position</span>(<span class=\"hljs-attr\" title=\"The DOM element to find the position of\">elm</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\" data-custom-type=\"PositionData\">PositionData</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "HTMLElement",
+              "type": "HTMLElement | null",
               "optional": false,
               "description": "The DOM element to find the position of"
             }
@@ -1857,7 +1865,7 @@
       "functions": [
         {
           "name": "prepend",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">prepend</span>(<span class=\"hljs-attr\" title=\"The DOM element to prepend to\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to prepend to\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">prepend</span>(<span class=\"hljs-attr\" title=\"The DOM element to prepend to\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"DOM element or HTML (or selector) to prepend to\">insertElm</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -1872,7 +1880,7 @@
               "description": "DOM element or HTML (or selector) to prepend to"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Append DOM element or plain HTML to the beginning of a given DOM element</p>",
           "comment": "<p>Append DOM element or plain HTML to the beginning of a given DOM element</p>\n",
           "examples": [
@@ -1915,11 +1923,11 @@
       "functions": [
         {
           "name": "removeClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">removeClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to remove class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Class names to remove\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">removeClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to remove class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\" title=\"Class names to remove\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element",
+              "type": "Element | null",
               "optional": false,
               "description": "HTML ELement to remove class names from"
             },
@@ -1930,7 +1938,7 @@
               "description": "Class names to remove"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Remove one or multiple class names from a DOM element</p>",
           "comment": "<p>Remove one or multiple class names from a DOM element</p>\n",
           "examples": [
@@ -1947,11 +1955,11 @@
       "functions": [
         {
           "name": "replaceClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">replaceClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to remove class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Class names to remove\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\">replacements</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">replaceClass</span>(<span class=\"hljs-attr\" title=\"HTML ELement to remove class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\" title=\"Class names to remove\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\">replacements</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element",
+              "type": "Element | null",
               "optional": false,
               "description": "HTML ELement to remove class names from"
             },
@@ -1967,7 +1975,7 @@
               "optional": false
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Replaces css class with another on a DOM element.</p>",
           "comment": "<p>Replaces css class with another on a DOM element.</p>\n",
           "examples": [
@@ -1984,7 +1992,7 @@
       "functions": [
         {
           "name": "replaceNode",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">replaceNode</span>(<span class=\"hljs-attr\" title=\"DOM element to replace\">elm</span>: <span class=\"hljs-title class_\">Node</span>, <span class=\"hljs-attr\" title=\"DOM element or plain HTML string to replace {elm}\">replacement</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span>): <span class=\"hljs-built_in\">void</span> | <span class=\"hljs-title class_\">Node</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">replaceNode</span>(<span class=\"hljs-attr\" title=\"DOM element to replace\">elm</span>: <span class=\"hljs-title class_\">Node</span>, <span class=\"hljs-attr\" title=\"DOM element or plain HTML string to replace {elm}\">replacement</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-built_in\">void</span> | <span class=\"hljs-title class_\">Node</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -1994,7 +2002,7 @@
             },
             {
               "name": "replacement",
-              "type": "string | Node",
+              "type": "string | Node | null",
               "optional": true,
               "description": "DOM element or plain HTML string to replace {elm}"
             }
@@ -2016,11 +2024,11 @@
       "functions": [
         {
           "name": "scrollInfo",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">scrollInfo</span>(<span class=\"hljs-attr\" title=\"The element to find the scrolling position from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span>): <span class=\"hljs-title class_\" data-custom-type=\"ScrollInfo\">ScrollInfo</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">scrollInfo</span>(<span class=\"hljs-attr\" title=\"The element to find the scrolling position from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\" data-custom-type=\"ScrollInfo\">ScrollInfo</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element | Document | GeneralWindow",
+              "type": "Element | GeneralWindow | Document",
               "optional": true,
               "description": "The element to find the scrolling position from"
             }
@@ -2042,7 +2050,7 @@
       "functions": [
         {
           "name": "scrollParent",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">scrollParent</span>(<span class=\"hljs-attr\" title=\"The element whose scroll parent is determined\">elm</span>: <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">HTMLElement</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">scrollParent</span>(<span class=\"hljs-attr\" title=\"The element whose scroll parent is determined\">elm</span>: <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -2051,7 +2059,7 @@
               "description": "The element whose scroll parent is determined"
             }
           ],
-          "returnType": "Element | HTMLElement",
+          "returnType": "Element | HTMLElement | null",
           "summary": "<p>Get the parent element that has scrolling</p>",
           "comment": "<p>Get the parent element that has scrolling</p>\n",
           "examples": [
@@ -2120,7 +2128,7 @@
       "functions": [
         {
           "name": "toDOM",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">toDOM</span>(<span class=\"hljs-attr\" title=\"HTML string to transform into nodes\">html</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-title class_\">HTMLCollection</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">toDOM</span>(<span class=\"hljs-attr\" title=\"HTML string to transform into nodes\">html</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-title class_\">HTMLCollection</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "html",
@@ -2129,7 +2137,7 @@
               "description": "HTML string to transform into nodes"
             }
           ],
-          "returnType": "HTMLCollection",
+          "returnType": "HTMLCollection | null",
           "summary": "<p>Convert HTML into DOM node(s)</p>",
           "comment": "<p>Convert HTML into DOM node(s)</p>\n",
           "examples": [
@@ -2148,11 +2156,11 @@
       "functions": [
         {
           "name": "toggleClass",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">toggleClass</span>(<span class=\"hljs-attr\" title=\"DOM element to toggle class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"Class names to toggle\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\" title=\"Force to add/remove the given class names (true = add, false = remove)\">force</span>?: <span class=\"hljs-built_in\">boolean</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">toggleClass</span>(<span class=\"hljs-attr\" title=\"DOM element to toggle class names from\">elm</span>: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\" title=\"Class names to toggle\">classNames</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[], <span class=\"hljs-attr\" title=\"Force to add/remove the given class names (true = add, false = remove)\">force</span>?: <span class=\"hljs-built_in\">boolean</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element",
+              "type": "Element | null",
               "optional": false,
               "description": "DOM element to toggle class names from"
             },
@@ -2169,7 +2177,7 @@
               "description": "Force to add/remove the given class names (true = add, false = remove)"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Toggles (add/remove) one or multiple class names on a DOM element</p>",
           "comment": "<p>Toggles (add/remove) one or multiple class names on a DOM element</p>\n",
           "examples": [
@@ -2251,11 +2259,11 @@
       "functions": [
         {
           "name": "uniqueNodeList",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">uniqueNodeList</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Element</span>&gt;(<span class=\"hljs-attr\">args</span>: (T | T[] | <span class=\"hljs-title class_\">NodeListOf</span>&lt;T&gt; | <span class=\"hljs-title class_\">HTMLCollectionOf</span>&lt;T&gt;)[]): T[]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">uniqueNodeList</span>&lt;T <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Element</span>&gt;(<span class=\"hljs-attr\">args</span>: (T | T[] | <span class=\"hljs-title class_\">NodeListOf</span>&lt;T&gt; | <span class=\"hljs-title class_\">HTMLCollectionOf</span>&lt;T&gt; | <span class=\"hljs-literal\">null</span>)[]): T[]\n</code></pre>",
           "params": [
             {
               "name": "args",
-              "type": "(T | T[] | NodeListOf<T> | HTMLCollectionOf<T>)[]",
+              "type": "(T | T[] | NodeListOf<T> | HTMLCollectionOf<T> | null)[]",
               "optional": false
             }
           ],
@@ -2303,11 +2311,11 @@
       "functions": [
         {
           "name": "viewport",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">viewport</span>(<span class=\"hljs-attr\" title=\"Element to find the viewport element from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span>): <span class=\"hljs-title class_\">HTMLElement</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">viewport</span>(<span class=\"hljs-attr\" title=\"Element to find the viewport element from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\" data-custom-type=\"GeneralWindow\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">HTMLElement</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
-              "type": "Element | Document | GeneralWindow",
+              "type": "Element | GeneralWindow | Document",
               "optional": true,
               "description": "Element to find the viewport element from"
             }
@@ -2339,9 +2347,11 @@
             }
           ],
           "returnType": "boolean",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Test if a given DOM element is visible.</p>",
+          "comment": "<p>Test if a given DOM element is visible.</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">visible</span>(<span class=\"hljs-variable language_\">document</span>.<span class=\"hljs-property\">body</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">visible</span>(<span class=\"hljs-title class_\">MyNormalElement</span>) <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">visible</span>(myZeroHeightElement) <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">visible</span>(myZeroWidthElement) <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">visible</span>(myNoDisplayElement) <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">visible</span>(myNoVisibilityElement) <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Is the element visible for the user</p>\n",
           "typesMarkdown": ""
@@ -2353,7 +2363,7 @@
       "functions": [
         {
           "name": "wrap",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">wrap</span>(<span class=\"hljs-attr\" title=\"DOM element to wrap with the given HTML\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"The HTML, selector or element to wrap the given element with\">wrapping</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">wrap</span>(<span class=\"hljs-attr\" title=\"DOM element to wrap with the given HTML\">elm</span>: <span class=\"hljs-title class_\">Element</span>, <span class=\"hljs-attr\" title=\"The HTML, selector or element to wrap the given element with\">wrapping</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Element</span>): <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "elm",
@@ -2368,7 +2378,7 @@
               "description": "The HTML, selector or element to wrap the given element with"
             }
           ],
-          "returnType": "Element",
+          "returnType": "Element | null",
           "summary": "<p>Wrap a given element in the given HTML, selector or element</p>",
           "comment": "<p>Wrap a given element in the given HTML, selector or element</p>\n",
           "examples": [
@@ -2384,8 +2394,33 @@
   "customTypes": [
     {
       "name": "CamelCaseSettings",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"CamelCaseSettings\">CamelCaseSettings</span> = <span class=\"hljs-title class_\" data-custom-type=\"PhrasifySettings\">PhrasifySettings</span> &amp; {\n  <span class=\"hljs-comment\">// Keep abbreviations uppercase (false == HTMLElement =&gt; HtmlElement | true == HTMLElement =&gt; HTMLElement)</span>\n  <span class=\"hljs-attr\">abbr</span>?: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// Convert to UpperCase CamelCase (aka PascalCase)</span>\n  <span class=\"hljs-attr\">upper</span>?: <span class=\"hljs-built_in\">boolean</span>\n};\n</code></pre>",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"CamelCaseSettings\">CamelCaseSettings</span> = {\n  <span class=\"hljs-comment\">// Keep abbreviations uppercase (false == HTMLElement =&gt; HtmlElement | true == HTMLElement =&gt; HTMLElement)</span>\n  <span class=\"hljs-attr\">abbr</span>?: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// Convert to UpperCase CamelCase (aka PascalCase)</span>\n  <span class=\"hljs-attr\">upper</span>?: <span class=\"hljs-built_in\">boolean</span>\n};\n</code></pre>",
       "moduleName": "camelCase"
+    },
+    {
+      "name": "ChunkStringOptions",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"ChunkStringOptions\">ChunkStringOptions</span> = {\n  <span class=\"hljs-comment\">// Chunk strings from the end to front ([&#x27;ab&#x27;, &#x27;cde&#x27;, &#x27;fgh&#x27;] instead of [&#x27;abc&#x27;, &#x27;def&#x27;, &#x27;gh&#x27;])</span>\n  <span class=\"hljs-attr\">reverse</span>?: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// The max size of each chunk</span>\n  <span class=\"hljs-attr\">size</span>?: <span class=\"hljs-built_in\">number</span>\n};\n</code></pre>",
+      "moduleName": "chunkString"
+    },
+    {
+      "name": "DebounceCallback",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"DebounceCallback\">DebounceCallback</span> = <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]</span>) =&gt;</span> <span class=\"hljs-built_in\">void</span>;\n</code></pre>",
+      "moduleName": "debounce"
+    },
+    {
+      "name": "DebouncedFunction",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"DebouncedFunction\">DebouncedFunction</span> = T &amp; {\n  <span class=\"hljs-comment\">// Method to cancel the current debounce</span>\n  <span class=\"hljs-attr\">cancelDebounce</span>: <span class=\"hljs-function\">() =&gt;</span> <span class=\"hljs-built_in\">void</span>\n};\n</code></pre>",
+      "moduleName": "debounce"
+    },
+    {
+      "name": "DeletePropertyOptions",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"DeletePropertyOptions\">DeletePropertyOptions</span> = {\n  <span class=\"hljs-comment\">// Remove any empty objects left in the path.</span>\n  <span class=\"hljs-comment\">// *Note:* this will remove any empty objects in the path even if the given property was not finally found</span>\n  <span class=\"hljs-attr\">cleanup</span>?: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// Do not modify the given object directly, but return a modified copy</span>\n  <span class=\"hljs-attr\">immutable</span>?: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// Only remove property if it is empty</span>\n  <span class=\"hljs-attr\">safe</span>?: <span class=\"hljs-built_in\">boolean</span>\n};\n</code></pre>",
+      "moduleName": "deleteProperty"
+    },
+    {
+      "name": "InputObject",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"InputObject\">InputObject</span> = <span class=\"hljs-title class_\" data-custom-type=\"Dictionary\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[];\n</code></pre>",
+      "moduleName": "deleteProperty"
     },
     {
       "name": "CurrencyFormatter",
@@ -2398,24 +2433,14 @@
       "moduleName": "formatNumber"
     },
     {
-      "name": "KebabCaseSettings",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"KebabCaseSettings\">KebabCaseSettings</span> = <span class=\"hljs-title class_\" data-custom-type=\"PhrasifySettings\">PhrasifySettings</span>;\n</code></pre>",
-      "moduleName": "kebabCase"
+      "name": "FuzzySearchOptions",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"FuzzySearchOptions\">FuzzySearchOptions</span> = {\n  <span class=\"hljs-comment\">// Respect the case of the input, or not</span>\n  <span class=\"hljs-attr\">caseSensitive</span>: <span class=\"hljs-built_in\">boolean</span>\n};\n</code></pre>",
+      "moduleName": "fuzzySearch"
     },
     {
       "name": "PascalCaseSettings",
       "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"PascalCaseSettings\">PascalCaseSettings</span> = <span class=\"hljs-title class_\">Omit</span>&lt;<span class=\"hljs-title class_\" data-custom-type=\"CamelCaseSettings\">CamelCaseSettings</span>, <span class=\"hljs-string\">&#x27;upper&#x27;</span>&gt;;\n</code></pre>",
       "moduleName": "pascalCase"
-    },
-    {
-      "name": "PhrasifySettings",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"PhrasifySettings\">PhrasifySettings</span> = {\n  <span class=\"hljs-comment\">// Separate numbers from words?</span>\n  <span class=\"hljs-attr\">numbers</span>?: <span class=\"hljs-built_in\">boolean</span>\n};\n</code></pre>",
-      "moduleName": "phrasify"
-    },
-    {
-      "name": "NodeLikeCallback",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"NodeLikeCallback\">NodeLikeCallback</span> = <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">err</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Error</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\">data</span>?: <span class=\"hljs-built_in\">unknown</span></span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>;\n</code></pre>",
-      "moduleName": "promisefy"
     },
     {
       "name": "PromisefiedFunction",
@@ -2433,14 +2458,24 @@
       "moduleName": "RGBToHex"
     },
     {
-      "name": "SnakeCaseSettings",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"SnakeCaseSettings\">SnakeCaseSettings</span> = <span class=\"hljs-title class_\" data-custom-type=\"PhrasifySettings\">PhrasifySettings</span>;\n</code></pre>",
-      "moduleName": "snakeCase"
-    },
-    {
       "name": "TruncateSettings",
       "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"TruncateSettings\">TruncateSettings</span> = {\n  <span class=\"hljs-comment\">// What ending to give the truncated string (default is &quot;...&quot;)</span>\n  <span class=\"hljs-attr\">end</span>?: <span class=\"hljs-built_in\">string</span>\n  <span class=\"hljs-comment\">// Max length of the given string</span>\n  <span class=\"hljs-attr\">maxLength</span>?: <span class=\"hljs-built_in\">number</span>\n};\n</code></pre>",
       "moduleName": "truncate"
+    },
+    {
+      "name": "Dictionary",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"Dictionary\">Dictionary</span> = <span class=\"hljs-title class_\">Record</span>&lt;<span class=\"hljs-built_in\">string</span>, T&gt;;\n</code></pre>",
+      "moduleName": "types"
+    },
+    {
+      "name": "Maybe",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span> = T | <span class=\"hljs-literal\">null</span> | <span class=\"hljs-literal\">undefined</span>;\n</code></pre>",
+      "moduleName": "types"
+    },
+    {
+      "name": "NotFirst",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"NotFirst\">NotFirst</span> = T <span class=\"hljs-keyword\">extends</span> [<span class=\"hljs-attr\">arg0</span>: T[<span class=\"hljs-number\">0</span>], <span class=\"hljs-attr\">rest</span>: infer R] ? <span class=\"hljs-attr\">R</span>: <span class=\"hljs-built_in\">never</span>;\n</code></pre>",
+      "moduleName": "types"
     },
     {
       "name": "BoxModelMapping",
@@ -2494,7 +2529,7 @@
     },
     {
       "name": "Args",
-      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"Args\">Args</span> = [<span class=\"hljs-attr\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\">queries</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]];\n</code></pre>",
+      "markdown": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">type</span> <span class=\"hljs-title class_\" data-custom-type=\"Args\">Args</span> = [<span class=\"hljs-attr\">elm</span>: <span class=\"hljs-title class_\" data-custom-type=\"Maybe\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\">queries</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]];\n</code></pre>",
       "moduleName": "findByQuery"
     },
     {

@@ -117,9 +117,11 @@
             }
           ],
           "returnType": "number",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Clamp a number to a certain range defined by a minimum and a maximum</p>",
+          "comment": "<p>Clamp a number to a certain range defined by a minimum and a maximum</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">clamp</span>(<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">5</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 10</span>\n<span class=\"hljs-title function_\">clamp</span>(<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 15</span>\n<span class=\"hljs-title function_\">clamp</span>(<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">25</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 20</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The number clamped to the min/max boundaries</p>\n",
           "typesMarkdown": ""
@@ -190,7 +192,7 @@
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-comment\">// Object input</span>\n<span class=\"hljs-title function_\">deleteProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">1</span> } }, <span class=\"hljs-string\">&#x27;a.b&#x27;</span>);\n<span class=\"hljs-comment\">// --&gt; { removed: true, obj: { a: {} } }</span>\n\n<span class=\"hljs-title function_\">deleteProperty</span>({ <span class=\"hljs-attr\">a</span>: [<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">20</span>, <span class=\"hljs-number\">30</span>] }, <span class=\"hljs-string\">&#x27;a.1&#x27;</span>);\n<span class=\"hljs-comment\">// --&gt; { removed: true, obj: { a: [10, 30] } }</span>\n\n<span class=\"hljs-comment\">// Array input</span>\n<span class=\"hljs-title function_\">deleteProperty</span>([<span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">20</span>, <span class=\"hljs-number\">30</span>], <span class=\"hljs-string\">&#x27;1&#x27;</span>);\n<span class=\"hljs-comment\">// --&gt; { removed: true, obj: [10, 30] }</span>\n\n<span class=\"hljs-comment\">// Array path</span>\n<span class=\"hljs-title function_\">deleteProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">1</span> } }, [<span class=\"hljs-string\">&#x27;a&#x27;</span>, <span class=\"hljs-string\">&#x27;b&#x27;</span>]);\n<span class=\"hljs-comment\">// --&gt; { removed: true, obj: { a: {} } }</span>\n\n<span class=\"hljs-comment\">// Options</span>\n<span class=\"hljs-title function_\">deleteProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: { <span class=\"hljs-attr\">c</span>: <span class=\"hljs-number\">1</span> } } }, <span class=\"hljs-string\">&#x27;a.b.c&#x27;</span>, { <span class=\"hljs-attr\">cleanup</span>: <span class=\"hljs-literal\">true</span> });\n<span class=\"hljs-comment\">// --&gt; { removed: true, obj: {} }</span>\n\n<span class=\"hljs-title function_\">deleteProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">1</span> } }, <span class=\"hljs-string\">&#x27;a.b&#x27;</span>, { <span class=\"hljs-attr\">safe</span>: <span class=\"hljs-literal\">true</span> });\n<span class=\"hljs-comment\">// --&gt; { removed: false, obj: { a: { b: 1 } } }</span>\n</code></pre>"
           ],
           "remarks": [],
-          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An object with <code>removed</code> (whether anything was deleted) and <code>obj</code><br>         (the resulting object — the same reference as <code>input</code>, unless<br>         <code>immutable</code> is set <em>and</em> a modification was made, in which case<br>         <code>obj</code> is a new reference)</p>\n",
+          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An object with <code>removed</code> (whether anything was deleted) and <code>obj</code><br>(the resulting object — the same reference as <code>input</code>, unless<br><code>immutable</code> is set <em>and</em> a modification was made, in which case<br><code>obj</code> is a new reference)</p>\n",
           "typesMarkdown": ""
         }
       ]
@@ -305,9 +307,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Get the internal type name of a value via <code>Object.prototype.toString</code>.</p>",
+          "comment": "<p>Get the internal type name of a value via <code>Object.prototype.toString</code>.</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getObjectName</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Map</span>()) <span class=\"hljs-comment\">// --&gt; &#x27;Map&#x27;</span>\n<span class=\"hljs-title function_\">getObjectName</span>(<span class=\"hljs-regexp\">/x/</span>) <span class=\"hljs-comment\">// --&gt; &#x27;RegExp&#x27;</span>\n<span class=\"hljs-title function_\">getObjectName</span>([]) <span class=\"hljs-comment\">// --&gt; &#x27;Array&#x27;</span>\n<span class=\"hljs-title function_\">getObjectName</span>(<span class=\"hljs-literal\">null</span>) <span class=\"hljs-comment\">// --&gt; &#x27;Null&#x27;</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The internal type name (e.g. <code>&#39;Map&#39;</code>, <code>&#39;RegExp&#39;</code>, <code>&#39;Array&#39;</code>)</p>\n",
           "typesMarkdown": ""
@@ -319,7 +323,7 @@
       "functions": [
         {
           "name": "getProperty",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getProperty</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The object or array to read from\">input</span>: <span class=\"hljs-title class_\" data-custom-type=\"Dictionary\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[], <span class=\"hljs-attr\" title=\"A dot-separated string (e.g. `'a.b.0.c'`) or an array of keys\n              (e.g. `['a', 'b', '0', 'c']`). Empty segments are ignored, so\n              `'a..b'` and `'.a.b.'` resolve the same as `'a.b'`.\">path</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): {\n  <span class=\"hljs-comment\">// Whether the path was fully traversed</span>\n  <span class=\"hljs-attr\">success</span>: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// The value at the path, or `null` if any step could not be traversed</span>\n  <span class=\"hljs-attr\">value</span>: T\n}\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getProperty</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The object or array to read from\">input</span>: <span class=\"hljs-title class_\" data-custom-type=\"Dictionary\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[], <span class=\"hljs-attr\" title=\"A dot-separated string (e.g. `'a.b.0.c'`) or an array of keys\n              (e.g. `['a', 'b', '0', 'c']`). Empty segments are ignored, so\n              `'a..b'` and `'.a.b.'` resolve the same as `'a.b'`.\">path</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): {\n  <span class=\"hljs-comment\">// Whether the path was fully traversed</span>\n  <span class=\"hljs-attr\">success</span>: <span class=\"hljs-built_in\">boolean</span>\n  <span class=\"hljs-comment\">// The value at the path, or `null` if any step could not be traversed</span>\n  <span class=\"hljs-attr\">value</span>: T | <span class=\"hljs-literal\">null</span>\n}\n</code></pre>",
           "params": [
             {
               "name": "input",
@@ -334,7 +338,7 @@
               "description": "A dot-separated string (e.g. `'a.b.0.c'`) or an array of keys\n              (e.g. `['a', 'b', '0', 'c']`). Empty segments are ignored, so\n              `'a..b'` and `'.a.b.'` resolve the same as `'a.b'`."
             }
           ],
-          "returnType": "{\n  // Whether the path was fully traversed\n  success: boolean\n  // The value at the path, or `null` if any step could not be traversed\n  value: T\n}",
+          "returnType": "{\n  // Whether the path was fully traversed\n  success: boolean\n  // The value at the path, or `null` if any step could not be traversed\n  value: T | null\n}",
           "typeParameters": "<T>",
           "summary": "<p>Read a value from an object or array by following a path of keys.</p>",
           "comment": "<p>Read a value from an object or array by following a path of keys.</p>\n<p>Returns a <code>{ success, value }</code> discriminator — use <code>success</code> to distinguish<br>a missing path from a stored <code>null</code> or <code>undefined</code>.</p>\n",
@@ -411,10 +415,14 @@
             }
           ],
           "returnType": "number",
-          "summary": "",
-          "comment": "",
-          "examples": [],
-          "remarks": [],
+          "summary": "<p>Convert Hexadecimal into a number (eg. b4 =&gt; 180)</p>",
+          "comment": "<p>Convert Hexadecimal into a number (eg. b4 =&gt; 180)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hexToNumber</span>(<span class=\"hljs-string\">&#x27;ba&#x27;</span>); <span class=\"hljs-comment\">// --&gt; 186</span>\n<span class=\"hljs-title function_\">hexToNumber</span>(<span class=\"hljs-string\">&#x27;gg&#x27;</span>); <span class=\"hljs-comment\">// --&gt; NaN</span>\n<span class=\"hljs-title function_\">hexToNumber</span>(<span class=\"hljs-string\">&#x27;3000&#x27;</span>); <span class=\"hljs-comment\">// --&gt; 12288</span>\n</code></pre>"
+          ],
+          "remarks": [
+            "<p>Passing in numeric strings works and gives returns the number as parse with radix 16</p>\n"
+          ],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Numeric representation of the hex code or <code>NaN</code> if it could not be parsed correctly to a number</p>\n",
           "typesMarkdown": ""
         }
@@ -425,7 +433,7 @@
       "functions": [
         {
           "name": "hexToRGB",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hexToRGB</span>(<span class=\"hljs-attr\" title=\"Hex color to convert to RGB\">hex</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-title class_\" data-custom-type=\"RGBTuple\">RGBTuple</span>\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hexToRGB</span>(<span class=\"hljs-attr\" title=\"Hex color to convert to RGB\">hex</span>: <span class=\"hljs-built_in\">string</span>): <span class=\"hljs-title class_\" data-custom-type=\"RGBTuple\">RGBTuple</span> | <span class=\"hljs-literal\">null</span>\n</code></pre>",
           "params": [
             {
               "name": "hex",
@@ -434,7 +442,7 @@
               "description": "Hex color to convert to RGB"
             }
           ],
-          "returnType": "RGBTuple",
+          "returnType": "RGBTuple | null",
           "summary": "<p>Converts a Hexadecimal color to a RGB(A) color array</p>",
           "comment": "<p>Converts a Hexadecimal color to a RGB(A) color array</p>\n",
           "examples": [
@@ -588,9 +596,11 @@
             }
           ],
           "returnType": "boolean (x is Map<unknown, unknown>)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument a Map</p>",
+          "comment": "<p>Is the given argument a Map</p>\n<p>Works across realms (e.g. a Map created in an iframe), where <code>instanceof</code><br>against the local realm&#39;s <code>Map</code> would fail.</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isMap</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Map</span>()); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isMap</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Set</span>()); <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">isMap</span>({}); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument is a Map or not</p>\n",
           "typesMarkdown": ""
@@ -742,9 +752,11 @@
             }
           ],
           "returnType": "boolean (x is Set<unknown>)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument a Set</p>",
+          "comment": "<p>Is the given argument a Set</p>\n<p>Works across realms (e.g. a Set created in an iframe), where <code>instanceof</code><br>against the local realm&#39;s <code>Set</code> would fail.</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isSet</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Set</span>()); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isSet</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Map</span>()); <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">isSet</span>([]); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument is a Set or not</p>\n",
           "typesMarkdown": ""
@@ -766,9 +778,11 @@
             }
           ],
           "returnType": "boolean (x is string)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument of type String</p>",
+          "comment": "<p>Is the given argument of type String</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isString</span>(<span class=\"hljs-string\">&#x27;string&#x27;</span>); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isString</span>(<span class=\"hljs-number\">123</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument is a string or not</p>\n",
           "typesMarkdown": ""
@@ -822,9 +836,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Makes sure a given number is a certain length and fills excess space with zeroes (0)</p>",
+          "comment": "<p>Makes sure a given number is a certain length and fills excess space with zeroes (0)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">1</span>); <span class=\"hljs-comment\">// --&gt; &#x27;01&#x27;</span>\n<span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">123</span>); <span class=\"hljs-comment\">// --&gt; &#x27;123&#x27;</span>\n<span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">123</span>, <span class=\"hljs-number\">5</span>); <span class=\"hljs-comment\">// --&gt; &#x27;00123&#x27;</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The given number as a string padded with zeroes to match the given min length</p>\n",
           "typesMarkdown": ""
@@ -865,7 +881,129 @@
     },
     {
       "name": "MicroEvents",
-      "functions": []
+      "functions": [
+        {
+          "name": "new MicroEvents",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">MicroEvents</span>&lt;<span class=\"hljs-title class_\">TEvents</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\" data-custom-type=\"Dictionary\">Dictionary</span>&gt;(): <span class=\"hljs-title class_\">MicroEvents</span>&lt;<span class=\"hljs-title class_\">TEvents</span>&gt;\n</code></pre>",
+          "params": [],
+          "returnType": "MicroEvents<TEvents>",
+          "typeParameters": "<TEvents extends Dictionary>",
+          "summary": "<p>A simple, environment-agnostic event bus. Instantiate once and use that single<br>instance to subscribe to and trigger typed events, without binding to any other source.</p>",
+          "comment": "<p>A simple, environment-agnostic event bus. Instantiate once and use that single<br>instance to subscribe to and trigger typed events, without binding to any other source.</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">const</span> events = <span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">MicroEvents</span>&lt;{ <span class=\"hljs-attr\">greet</span>: <span class=\"hljs-built_in\">string</span> }&gt;();\n<span class=\"hljs-keyword\">const</span> unsubscribe = events.<span class=\"hljs-title function_\">subscribe</span>(<span class=\"hljs-string\">&#x27;greet&#x27;</span>, <span class=\"hljs-function\">(<span class=\"hljs-params\">name</span>) =&gt;</span> <span class=\"hljs-variable language_\">console</span>.<span class=\"hljs-title function_\">log</span>(<span class=\"hljs-string\">`Hello, <span class=\"hljs-subst\">${name}</span>!`</span>));\n\nevents.<span class=\"hljs-title function_\">trigger</span>(<span class=\"hljs-string\">&#x27;greet&#x27;</span>, <span class=\"hljs-string\">&#x27;World&#x27;</span>); <span class=\"hljs-comment\">// Logs: &quot;Hello, World!&quot;</span>\n<span class=\"hljs-title function_\">unsubscribe</span>();\n</code></pre>"
+          ],
+          "remarks": [],
+          "descriptions": "",
+          "typesMarkdown": ""
+        },
+        {
+          "name": "subscribe",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">subscribe</span>&lt;K <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">symbol</span>&gt;(<span class=\"hljs-attr\" title=\"The event to subscribe to\">eventName</span>: K, <span class=\"hljs-attr\" title=\"Handler to call whenever the event is triggered\">handler</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">data</span>: <span class=\"hljs-title class_\">TEvents</span>[K]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>, <span class=\"hljs-attr\" title=\"Options to control when and how long the handler stays subscribed\">options</span>?: <span class=\"hljs-title class_\" data-custom-type=\"SubscribeOptions\">SubscribeOptions</span>&lt;<span class=\"hljs-title class_\">TEvents</span>, K&gt;): <span class=\"hljs-function\">() =&gt;</span> <span class=\"hljs-built_in\">void</span>\n</code></pre>",
+          "params": [
+            {
+              "name": "eventName",
+              "type": "K",
+              "optional": false,
+              "description": "The event to subscribe to"
+            },
+            {
+              "name": "handler",
+              "type": "(data: TEvents[K]) => unknown",
+              "optional": false,
+              "description": "Handler to call whenever the event is triggered"
+            },
+            {
+              "name": "options",
+              "type": "SubscribeOptions<TEvents, K>",
+              "optional": true,
+              "description": "Options to control when and how long the handler stays subscribed"
+            }
+          ],
+          "returnType": "() => void",
+          "typeParameters": "<K extends string | number | symbol>",
+          "summary": "<p>Subscribe a handler to the given event</p>",
+          "comment": "<p>Subscribe a handler to the given event</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">const</span> unsubscribe = events.<span class=\"hljs-title function_\">subscribe</span>(<span class=\"hljs-string\">&#x27;greet&#x27;</span>, <span class=\"hljs-function\">(<span class=\"hljs-params\">name</span>) =&gt;</span> <span class=\"hljs-variable language_\">console</span>.<span class=\"hljs-title function_\">log</span>(name));\n\nevents.<span class=\"hljs-title function_\">subscribe</span>(<span class=\"hljs-string\">&#x27;greet&#x27;</span>, <span class=\"hljs-function\">(<span class=\"hljs-params\">name</span>) =&gt;</span> <span class=\"hljs-variable language_\">console</span>.<span class=\"hljs-title function_\">log</span>(name), { <span class=\"hljs-attr\">once</span>: <span class=\"hljs-literal\">true</span> });\nevents.<span class=\"hljs-title function_\">subscribe</span>(<span class=\"hljs-string\">&#x27;greet&#x27;</span>, <span class=\"hljs-function\">(<span class=\"hljs-params\">name</span>) =&gt;</span> <span class=\"hljs-variable language_\">console</span>.<span class=\"hljs-title function_\">log</span>(name), { <span class=\"hljs-attr\">when</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\">name</span>) =&gt;</span> name !== <span class=\"hljs-string\">&#x27;&#x27;</span> });\n</code></pre>"
+          ],
+          "remarks": [],
+          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : A function that removes this subscription when called</p>\n",
+          "typesMarkdown": ""
+        },
+        {
+          "name": "unsubscribe",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">unsubscribe</span>&lt;K <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">symbol</span>&gt;(<span class=\"hljs-attr\" title=\"The event to remove the handler from\">eventName</span>: K, <span class=\"hljs-attr\" title=\"The handler to remove (the exact reference passed to, or returned by, `subscribe`)\">handler</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">data</span>: <span class=\"hljs-title class_\">TEvents</span>[K]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>): <span class=\"hljs-built_in\">void</span>\n</code></pre>",
+          "params": [
+            {
+              "name": "eventName",
+              "type": "K",
+              "optional": false,
+              "description": "The event to remove the handler from"
+            },
+            {
+              "name": "handler",
+              "type": "(data: TEvents[K]) => unknown",
+              "optional": false,
+              "description": "The handler to remove (the exact reference passed to, or returned by, `subscribe`)"
+            }
+          ],
+          "returnType": "void",
+          "typeParameters": "<K extends string | number | symbol>",
+          "summary": "<p>Remove a specific handler previously subscribed to the given event</p>",
+          "comment": "<p>Remove a specific handler previously subscribed to the given event</p>\n",
+          "examples": [],
+          "remarks": [],
+          "descriptions": "",
+          "typesMarkdown": ""
+        },
+        {
+          "name": "unsubscribeAll",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">unsubscribeAll</span>&lt;K <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">symbol</span>&gt;(<span class=\"hljs-attr\" title=\"The event to clear all handlers from\">eventName</span>: K): <span class=\"hljs-built_in\">void</span>\n</code></pre>",
+          "params": [
+            {
+              "name": "eventName",
+              "type": "K",
+              "optional": false,
+              "description": "The event to clear all handlers from"
+            }
+          ],
+          "returnType": "void",
+          "typeParameters": "<K extends string | number | symbol>",
+          "summary": "<p>Remove every handler subscribed to the given event</p>",
+          "comment": "<p>Remove every handler subscribed to the given event</p>\n",
+          "examples": [],
+          "remarks": [],
+          "descriptions": "",
+          "typesMarkdown": ""
+        },
+        {
+          "name": "trigger",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">trigger</span>&lt;K <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">symbol</span>&gt;(<span class=\"hljs-attr\" title=\"The event to trigger\">eventName</span>: K, <span class=\"hljs-attr\" title=\"The data to pass to each subscribed handler\">data</span>: <span class=\"hljs-title class_\">TEvents</span>[K]): <span class=\"hljs-built_in\">void</span>\n</code></pre>",
+          "params": [
+            {
+              "name": "eventName",
+              "type": "K",
+              "optional": false,
+              "description": "The event to trigger"
+            },
+            {
+              "name": "data",
+              "type": "TEvents[K]",
+              "optional": false,
+              "description": "The data to pass to each subscribed handler"
+            }
+          ],
+          "returnType": "void",
+          "typeParameters": "<K extends string | number | symbol>",
+          "summary": "<p>Call every handler subscribed to the given event with the given data</p>",
+          "comment": "<p>Call every handler subscribed to the given event with the given data</p>\n",
+          "examples": [],
+          "remarks": [],
+          "descriptions": "",
+          "typesMarkdown": ""
+        }
+      ]
     },
     {
       "name": "minDecimals",
@@ -914,9 +1052,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Convert a number to a Hexadecimal representation (eg. 180 =&gt; b4)</p>",
+          "comment": "<p>Convert a number to a Hexadecimal representation (eg. 180 =&gt; b4)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">numberToHex</span>(<span class=\"hljs-number\">180</span>); <span class=\"hljs-comment\">// --&gt; &#x27;b4&#x27;</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Hex representation of the given number</p>\n",
           "typesMarkdown": ""
@@ -944,9 +1084,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Transform a string into a PascalCased word (eg. &#39;pascal case&#39; -&gt; &#39;PascalCase&#39;)</p>",
+          "comment": "<p>Transform a string into a PascalCased word (eg. &#39;pascal case&#39; -&gt; &#39;PascalCase&#39;)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;data-value2-input&#x27;</span>); <span class=\"hljs-comment\">// --&gt; DataValue2input</span>\n<span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;XML data input&#x27;</span>); <span class=\"hljs-comment\">// --&gt; XmlDataInput</span>\n\n<span class=\"hljs-comment\">// Keep abbreviations</span>\n<span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;data-VALUE2-input&#x27;</span>, { <span class=\"hljs-attr\">abbr</span>: <span class=\"hljs-literal\">true</span> }); <span class=\"hljs-comment\">// --&gt; DataVALUE2Input</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The formatted string</p>\n",
           "typesMarkdown": ""
@@ -984,7 +1126,7 @@
       "functions": [
         {
           "name": "popAtIndex",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndex</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndex</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): T | <span class=\"hljs-literal\">undefined</span>\n</code></pre>",
           "params": [
             {
               "name": "list",
@@ -999,7 +1141,7 @@
               "description": "At what index to remove from"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | undefined",
           "typeParameters": "<T>",
           "summary": "<p>Removes and returns an entry from a given array, at a designated index position.</p>",
           "comment": "<p>Removes and returns an entry from a given array, at a designated index position.</p>\n",
@@ -1014,7 +1156,7 @@
         },
         {
           "name": "popAtIndexPure",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndexPure</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): [T, T[]]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndexPure</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): [T | <span class=\"hljs-literal\">undefined</span>, T[]]\n</code></pre>",
           "params": [
             {
               "name": "list",
@@ -1029,7 +1171,7 @@
               "description": "At what index to remove from"
             }
           ],
-          "returnType": "[T, T[]]",
+          "returnType": "[T | undefined, T[]]",
           "typeParameters": "<T>",
           "summary": "<p>Removes and returns an entry from a given array, at a designated index position.</p>",
           "comment": "<p>Removes and returns an entry from a given array, at a designated index position.</p>\n",
@@ -1037,7 +1179,7 @@
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndexPure</span>([<span class=\"hljs-number\">1</span>,<span class=\"hljs-number\">2</span>,<span class=\"hljs-number\">3</span>], <span class=\"hljs-number\">1</span>); <span class=\"hljs-comment\">// --&gt; [2, [1, 3]]</span>\n</code></pre>"
           ],
           "remarks": [],
-          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value just removed and the second<br>         is the new array with the entry removed.</p>\n",
+          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value just removed and the second<br>is the new array with the entry removed.</p>\n",
           "typesMarkdown": ""
         }
       ]
@@ -1047,7 +1189,7 @@
       "functions": [
         {
           "name": "popItem",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popItem</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"The method to find the item in the array\">find</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">value</span>: T, <span class=\"hljs-attr\">index</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">obj</span>: T[]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popItem</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"The method to find the item in the array\">find</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">value</span>: T, <span class=\"hljs-attr\">index</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">obj</span>: T[]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>): T | <span class=\"hljs-literal\">undefined</span>\n</code></pre>",
           "params": [
             {
               "name": "list",
@@ -1062,7 +1204,7 @@
               "description": "The method to find the item in the array"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | undefined",
           "typeParameters": "<T>",
           "summary": "<p>Find, removes and returns an entry from a given array</p>",
           "comment": "<p>Find, removes and returns an entry from a given array</p>\n",
@@ -1077,7 +1219,7 @@
         },
         {
           "name": "popItemPure",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popItemPure</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"The method to find the item in the array\">find</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">value</span>: T, <span class=\"hljs-attr\">index</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">obj</span>: T[]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>): [T, T[]]\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popItemPure</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"The method to find the item in the array\">find</span>: <span class=\"hljs-function\">(<span class=\"hljs-params\"><span class=\"hljs-attr\">value</span>: T, <span class=\"hljs-attr\">index</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">obj</span>: T[]</span>) =&gt;</span> <span class=\"hljs-built_in\">unknown</span>): [T | <span class=\"hljs-literal\">undefined</span>, T[]]\n</code></pre>",
           "params": [
             {
               "name": "list",
@@ -1092,7 +1234,7 @@
               "description": "The method to find the item in the array"
             }
           ],
-          "returnType": "[T, T[]]",
+          "returnType": "[T | undefined, T[]]",
           "typeParameters": "<T>",
           "summary": "<p>Find, removes and returns an entry from a given array</p>",
           "comment": "<p>Find, removes and returns an entry from a given array</p>\n",
@@ -1100,7 +1242,7 @@
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popItemPure</span>([<span class=\"hljs-number\">1</span>,<span class=\"hljs-number\">2</span>,<span class=\"hljs-number\">3</span>], <span class=\"hljs-function\">(<span class=\"hljs-params\">n</span>) =&gt;</span> n === <span class=\"hljs-number\">2</span>); <span class=\"hljs-comment\">// --&gt; [2, [1, 3]]</span>\n</code></pre>"
           ],
           "remarks": [],
-          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value found and removed and the<br>         second is the new array with the entry removed.</p>\n",
+          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value found and removed and the<br>second is the new array with the entry removed.</p>\n",
           "typesMarkdown": ""
         }
       ]
@@ -1167,9 +1309,11 @@
           "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomHexColor</span>(): <span class=\"hljs-built_in\">string</span>\n</code></pre>",
           "params": [],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Generate a random HEX color</p>",
+          "comment": "<p>Generate a random HEX color</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomHexColor</span>(); <span class=\"hljs-comment\">// --&gt; eg. #f42c71</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : A random hex color</p>\n",
           "typesMarkdown": ""
@@ -1263,9 +1407,11 @@
           "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomRGBColor</span>(): [<span class=\"hljs-attr\">r</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">g</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">b</span>: <span class=\"hljs-built_in\">number</span>]\n</code></pre>",
           "params": [],
           "returnType": "[r: number, g: number, b: number]",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Generate a random RGB color</p>",
+          "comment": "<p>Generate a random RGB color</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomRGBColor</span>(); <span class=\"hljs-comment\">// --&gt; eg. [169, 100, 52]</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An Array with random R G B values</p>\n",
           "typesMarkdown": ""

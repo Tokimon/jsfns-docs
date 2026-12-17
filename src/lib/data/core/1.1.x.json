@@ -47,9 +47,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Capitalize each word in a phrase</p>",
+          "comment": "<p>Capitalize each word in a phrase</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">capitalize</span>(<span class=\"hljs-string\">&#x27;capitalize this phrase&#x27;</span>); <span class=\"hljs-comment\">// --&gt; Capitalize This Phrase</span>\n<span class=\"hljs-title function_\">capitalize</span>(<span class=\"hljs-string\">&#x27;capitalize-This-phrase&#x27;</span>); <span class=\"hljs-comment\">// --&gt; Capitalize-This-Phrase</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Capitalized string</p>\n",
           "typesMarkdown": ""
@@ -245,9 +247,11 @@
             }
           ],
           "returnType": "number",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Convert Hexadecimal into a number (eg. b4 =&gt; 180)</p>",
+          "comment": "<p>Convert Hexadecimal into a number (eg. b4 =&gt; 180)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">hexToNumber</span>(<span class=\"hljs-string\">&#x27;ba&#x27;</span>); <span class=\"hljs-comment\">// --&gt; 186</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Numeric representation of the hex code</p>\n",
           "typesMarkdown": ""
@@ -295,9 +299,11 @@
             }
           ],
           "returnType": "boolean (x is boolean)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument a boolean</p>",
+          "comment": "<p>Is the given argument a boolean</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isBoolean</span>(<span class=\"hljs-literal\">false</span>); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isBoolean</span>(<span class=\"hljs-string\">&#x27;string&#x27;</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument a Boolean or not</p>\n",
           "typesMarkdown": ""
@@ -318,9 +324,11 @@
             }
           ],
           "returnType": "boolean (x is (args: unknown[]) => unknown)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument a Function</p>",
+          "comment": "<p>Is the given argument a Function</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-function\">() =&gt;</span> {}); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-string\">&#x27;string&#x27;</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument a Function or not</p>\n",
           "typesMarkdown": ""
@@ -389,9 +397,11 @@
             }
           ],
           "returnType": "boolean (x is number)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument is a finite Number</p>",
+          "comment": "<p>Is the given argument is a finite Number</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isNumber</span>(<span class=\"hljs-number\">123</span>); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isNumber</span>(<span class=\"hljs-title class_\">Infinity</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n<span class=\"hljs-title function_\">isNumber</span>(<span class=\"hljs-string\">&#x27;123&#x27;</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument a finite number or not</p>\n",
           "typesMarkdown": ""
@@ -439,9 +449,11 @@
             }
           ],
           "returnType": "boolean (x is object)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument of type String</p>",
+          "comment": "<p>Is the given argument of type String</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-keyword\">class</span> <span class=\"hljs-title class_\">Obj</span> {}\n\n<span class=\"hljs-title function_\">isObject</span>({}); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isObject</span>(<span class=\"hljs-keyword\">new</span> <span class=\"hljs-title class_\">Obj</span>()); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isObject</span>(<span class=\"hljs-string\">&#x27;123&#x27;</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument a plain object or not</p>\n",
           "typesMarkdown": ""
@@ -462,9 +474,11 @@
             }
           ],
           "returnType": "boolean (x is string)",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Is the given argument of type String</p>",
+          "comment": "<p>Is the given argument of type String</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isString</span>(<span class=\"hljs-string\">&#x27;string&#x27;</span>); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isString</span>(<span class=\"hljs-number\">123</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Whether the argument a string or not</p>\n",
           "typesMarkdown": ""
@@ -492,9 +506,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Transform phrase into a dashed phrase<br>(eg. &#39;camelCase&#39; -&gt; &#39;camel-case&#39; or &#39;spaced phrase&#39; -&gt; &#39;spaced-phrase&#39;)</p>",
+          "comment": "<p>Transform phrase into a dashed phrase<br>(eg. &#39;camelCase&#39; -&gt; &#39;camel-case&#39; or &#39;spaced phrase&#39; -&gt; &#39;spaced-phrase&#39;)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">kebabCase</span>(<span class=\"hljs-string\">&#x27;some dashed phrase&#x27;</span>); <span class=\"hljs-comment\">// --&gt; some-dashed-phrase</span>\n<span class=\"hljs-title function_\">kebabCase</span>(<span class=\"hljs-string\">&#x27;dash version1 beta&#x27;</span>, { <span class=\"hljs-attr\">numbers</span>: <span class=\"hljs-literal\">true</span> }); <span class=\"hljs-comment\">// --&gt; dash-version-1-beta</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The string with spaces replaced by a dash (-)</p>\n",
           "typesMarkdown": ""
@@ -522,9 +538,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Makes sure a given number is a certain length and fills excess space with zeroes (0)</p>",
+          "comment": "<p>Makes sure a given number is a certain length and fills excess space with zeroes (0)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">1</span>); <span class=\"hljs-comment\">// --&gt; &#x27;01&#x27;</span>\n<span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">123</span>); <span class=\"hljs-comment\">// --&gt; &#x27;123&#x27;</span>\n<span class=\"hljs-title function_\">leadingZero</span>(<span class=\"hljs-number\">123</span>, <span class=\"hljs-number\">5</span>); <span class=\"hljs-comment\">// --&gt; &#x27;00123&#x27;</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The given number as a string padded with zeroes to match the given min length</p>\n",
           "typesMarkdown": ""
@@ -590,9 +608,11 @@
             }
           ],
           "returnType": "number",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Limit a number to a certain range defined by Minimum and a Maximum</p>",
+          "comment": "<p>Limit a number to a certain range defined by Minimum and a Maximum</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">minMax</span>(<span class=\"hljs-number\">5</span>, <span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 10</span>\n<span class=\"hljs-title function_\">minMax</span>(<span class=\"hljs-number\">15</span>, <span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 15</span>\n<span class=\"hljs-title function_\">minMax</span>(<span class=\"hljs-number\">25</span>, <span class=\"hljs-number\">10</span>, <span class=\"hljs-number\">20</span>); <span class=\"hljs-comment\">// --&gt; 20</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The number limited to the min/max boundaries</p>\n",
           "typesMarkdown": ""
@@ -614,9 +634,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Convert a number to a Hexadecimal representation (eg. 180 =&gt; b4)</p>",
+          "comment": "<p>Convert a number to a Hexadecimal representation (eg. 180 =&gt; b4)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">numberToHex</span>(<span class=\"hljs-number\">180</span>); <span class=\"hljs-comment\">// --&gt; &#x27;b4&#x27;</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : Hex representation of the given number</p>\n",
           "typesMarkdown": ""
@@ -644,9 +666,11 @@
             }
           ],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Transform a string into a PascalCased word (eg. &#39;pascal case&#39; -&gt; &#39;PascalCase&#39;)</p>",
+          "comment": "<p>Transform a string into a PascalCased word (eg. &#39;pascal case&#39; -&gt; &#39;PascalCase&#39;)</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;data-value2-input&#x27;</span>); <span class=\"hljs-comment\">// --&gt; DataValue2input</span>\n<span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;XML data input&#x27;</span>); <span class=\"hljs-comment\">// --&gt; XmlDataInput</span>\n\n<span class=\"hljs-comment\">// With settings</span>\n<span class=\"hljs-keyword\">const</span> settings = { <span class=\"hljs-attr\">abbr</span>: <span class=\"hljs-literal\">true</span>, <span class=\"hljs-attr\">numbers</span>: <span class=\"hljs-literal\">true</span> };\n\n<span class=\"hljs-title function_\">pascalCase</span>(<span class=\"hljs-string\">&#x27;data-VALUE2-input&#x27;</span>, settings); <span class=\"hljs-comment\">// --&gt; DataVALUE2Input</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : The formatted string</p>\n",
           "typesMarkdown": ""
@@ -690,7 +714,7 @@
       "functions": [
         {
           "name": "popAtIndex",
-          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndex</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): T\n</code></pre>",
+          "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popAtIndex</span>&lt;T&gt;(<span class=\"hljs-attr\" title=\"The Array to remove the item from\">list</span>: T[], <span class=\"hljs-attr\" title=\"At what index to remove from\">index</span>: <span class=\"hljs-built_in\">number</span>): T | <span class=\"hljs-literal\">undefined</span>\n</code></pre>",
           "params": [
             {
               "name": "list",
@@ -705,7 +729,7 @@
               "description": "At what index to remove from"
             }
           ],
-          "returnType": "T",
+          "returnType": "T | undefined",
           "typeParameters": "<T>",
           "summary": "<p>Removes and returns an entry from a given array, at a designated index position.</p>",
           "comment": "<p>Removes and returns an entry from a given array, at a designated index position.</p>\n",
@@ -742,7 +766,7 @@
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">popIndexPure</span>([<span class=\"hljs-number\">1</span>,<span class=\"hljs-number\">2</span>,<span class=\"hljs-number\">3</span>], <span class=\"hljs-number\">1</span>); <span class=\"hljs-comment\">// --&gt; [2,  [1, 3]]</span>\n</code></pre>"
           ],
           "remarks": [],
-          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value just removed and the second<br>         is the new array with the entry removed.</p>\n",
+          "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An array with two entries: the first entry is the value just removed and the second<br>is the new array with the entry removed.</p>\n",
           "typesMarkdown": ""
         }
       ]
@@ -808,9 +832,11 @@
           "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomHexColor</span>(): <span class=\"hljs-built_in\">string</span>\n</code></pre>",
           "params": [],
           "returnType": "string",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Generate a random HEX color</p>",
+          "comment": "<p>Generate a random HEX color</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomHexColor</span>(); <span class=\"hljs-comment\">// --&gt; eg. #f42c71</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : A random hex color</p>\n",
           "typesMarkdown": ""
@@ -904,9 +930,11 @@
           "definition": "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomRGBColor</span>(): [<span class=\"hljs-attr\">r</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">g</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">b</span>: <span class=\"hljs-built_in\">number</span>]\n</code></pre>",
           "params": [],
           "returnType": "[r: number, g: number, b: number]",
-          "summary": "",
-          "comment": "",
-          "examples": [],
+          "summary": "<p>Generate a random RGB color</p>",
+          "comment": "<p>Generate a random RGB color</p>\n",
+          "examples": [
+            "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">randomRGBColor</span>(); <span class=\"hljs-comment\">// --&gt; eg. [169, 100, 52]</span>\n</code></pre>"
+          ],
           "remarks": [],
           "descriptions": "<p><span class=\"hljs-doctag\">@returns</span> : An Array with random R G B values</p>\n",
           "typesMarkdown": ""
