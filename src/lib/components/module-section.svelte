@@ -38,7 +38,7 @@
 	<a
 		class="module-link"
 		//  eslint-disable-next-line svelte/no-navigation-without-resolve
-		{href}
+		href={funcIndex > 0 ? `${href}/${funcIndex + 1}` : href}
 		id={module.name}
 		data-sveltekit-reset="false"
 		aria-label={module.name}
@@ -49,7 +49,7 @@
 	{#if func}
 		<div class="signature">
 			<h3 class="definition">
-				{module.name}({#each func.params as param, index (index)}
+				{func.name}({#each func.params as param, index (index)}
 					{index > 0 ? ", " : ""}<b>{param.name}</b>
 				{/each})
 			</h3>
@@ -104,6 +104,7 @@
 		outline: none;
 		padding-block-end: 1rem;
 		flex: 1;
+		min-width: 0;
 		transition: var(--card-transition);
 
 		:global(p) {
@@ -153,7 +154,7 @@
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
-			border-radius: 0.3rem;
+			border-radius: 0.3rem 0.3rem 0 0;
 			margin: 1px;
 			margin-block-end: 1rem;
 			padding-inline-end: 0.6rem;

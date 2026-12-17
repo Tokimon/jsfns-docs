@@ -1,14 +1,10 @@
 <script lang="ts">
-	import { css } from '@jsfns/web/css';
-	import { findById } from '@jsfns/web/findById';
-	import { on } from '@jsfns/web/on';
 	import { fuzzySearch } from '@jsfns/core/fuzzySearch';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ModuleSection from '#lib/components/module-section.svelte';
 	import PackageVersion from '#lib/components/package-version.svelte';
 	import PageTitle from '#lib/components/page-title.svelte';
-	import TypeTooltip from '#lib/components/type-tooltip.svelte';
 	import SearchInput from '#lib/components/search-input.svelte';
 	import { findGridNeighbor, isArrowKey } from '#lib/utils/grid-navigation.js';
 	import { setupModuleTransition } from '#lib/utils/module-transition.js';
@@ -21,16 +17,6 @@
 	const modules = $derived(
 		search ? data.modules.filter((m) => fuzzySearch(m.name, search)) : data.modules,
 	);
-
-	const typeNames = $derived(new Set(data.customTypes.map((t) => t.name)));
-	let activeAnchor: HTMLElement | null = null;
-
-	function clearAnchor() {
-		if (activeAnchor) {
-			css(activeAnchor, 'anchor-name', null);
-			activeAnchor = null;
-		}
-	}
 
 	let modulesEl: HTMLUListElement | undefined = $state();
 
@@ -66,45 +52,6 @@
 
 		targetLink.focus({ preventScroll: true });
 		target.scrollIntoView({ block: 'nearest' });
-	}
-
-	function handleTypeClick(e: MouseEvent) {
-		const elm = (e.target as HTMLElement).closest('[data-custom-type]') as HTMLElement | null;
-		if (!elm) return;
-
-		const type = elm.dataset.customType;
-		if (!type || !typeNames.has(type)) return;
-
-		const tooltip = findById(`Tooltip-${type}`);
-		if (!tooltip) return;
-
-		// Same element clicked again — popover was just auto-closed, don't reopen
-		if (elm === activeAnchor) {
-			clearAnchor();
-			return;
-		}
-
-		// Clean up any previous anchor
-		clearAnchor();
-
-		activeAnchor = elm;
-		css(elm, 'anchor-name', `--anchor-${type}`);
-		tooltip.showPopover();
-
-		on(
-			tooltip,
-			'beforetoggle',
-			() => {
-				const anchor = activeAnchor;
-				requestAnimationFrame(() => {
-					if (activeAnchor === anchor) clearAnchor();
-				});
-			},
-			{
-				once: true,
-				when: (e) => e.newState === 'closed',
-			},
-		);
 	}
 </script>
 
@@ -152,43 +99,35 @@
 		bind:navEl={menuNav}
 	/> -->
 
-	<!-- The module page (children) is stacked on top of the list, below the header -->
-	<div class="content">
-		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-		<ul
-			class="modules"
-			bind:this={modulesEl}
-			inert={page.params.module !== undefined}
-			onclick={handleTypeClick}
-			onkeydown={handleArrowNavigation}
-		>
-			{#each modules as module (module.name)}
-				<li>
-					<ModuleSection
-						{module}
-						href={resolve('/[package]/[version]/[module]', {
-							package: data.packageName,
-							version: data.version,
-							module: module.name,
-						})}
-					/>
-				</li>
-			{/each}
-		</ul>
+	<ul
+		class="modules"
+		bind:this={modulesEl}
+		inert={page.params.module !== undefined}
+		onkeydown={handleArrowNavigation}
+	>
+		{#each modules as module (module.name)}
+			<li>
+				<ModuleSection
+					{module}
+					href={resolve('/[package]/[version]/[module]/[[overload]]', {
+						package: data.packageName,
+						version: data.version,
+						module: module.name,
+					})}
+				/>
+			</li>
+		{/each}
+	</ul>
 
-		{@render children()}
-	</div>
-
-	{#each data.customTypes as { name, markdown } (name)}
-		<TypeTooltip {name} {markdown} />
-	{/each}
+	<!-- The module page: a dialog anchored on top of the list -->
+	{@render children()}
 </main>
 
 <style>
 	.page {
 		display: grid;
-		grid-template-rows: auto 1fr;
-		grid-template-columns: 1fr;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 		height: 100dvh;
 	}
 
@@ -203,6 +142,11 @@
 		box-shadow: 0 0 1rem var(--dark-1);
 		position: relative;
 		z-index: 9;
+
+		@media (width < 740px) {
+			gap: 0.75rem;
+			padding-inline: 1rem;
+		}
 	}
 
 	.repository {
@@ -214,30 +158,26 @@
 		aspect-ratio: 1;
 	}
 
-	.content {
-		display: grid;
-		min-height: 0;
-
-		/* Every child (the list and an open module page) takes the same cell */
-		> :global(*) {
-			grid-area: 1 / 1;
-			min-height: 0;
-		}
-	}
-
 	.modules {
+		/* The module page is placed over this area */
+		anchor-name: --modules;
 		margin: 0;
 		padding: 1.5rem;
 		overflow: auto;
 		position: relative;
 		list-style: none;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(40rem, auto));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 40rem), auto));
 		gap: 1rem;
 		align-content: start;
 
 		li {
 			display: flex;
+		}
+
+		/* A module page is open on top */
+		&[inert] {
+			opacity: 0.4;
 		}
 	}
 </style>

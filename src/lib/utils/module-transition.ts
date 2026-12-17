@@ -3,7 +3,7 @@ import { onNavigate } from '$app/navigation';
 type OnNavigate = Parameters<Parameters<typeof onNavigate>[0]>[0];
 
 const LIST_ROUTE = '/[package]/[version]';
-const MODULE_ROUTE = '/[package]/[version]/[module]';
+const MODULE_ROUTE = '/[package]/[version]/[module]/[[overload]]';
 
 /** Shared by the clicked card and the module page, so the browser morphs one into the other */
 export const MODULE_TRANSITION_NAME = 'module-detail';

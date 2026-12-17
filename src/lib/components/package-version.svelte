@@ -63,6 +63,10 @@
 		&:focus-visible {
 			border-color: var(--highlight-contrast);
 		}
+
+		@media (width < 480px) {
+			padding-inline: 0.2rem;
+		}
 	}
 
 	.version-list {

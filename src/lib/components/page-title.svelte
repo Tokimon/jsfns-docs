@@ -36,5 +36,16 @@
 				border-color: var(--highlight-contrast);
 			}
 		}
+
+		/* No room for the "@jsfns/" part */
+		@media (width < 480px) {
+			gap: 0.4rem;
+			font-size: 0;
+
+			a {
+				padding-inline: 0.6rem;
+				font-size: 1.1rem;
+			}
+		}
 	}
 </style>
