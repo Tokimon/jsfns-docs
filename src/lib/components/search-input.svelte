@@ -1,6 +1,7 @@
 <script lang="ts">
 	import CloseIcon from '#lib/components/icons/close-icon.svelte';
 	import SearchIcon from '#lib/components/icons/search-icon.svelte';
+	import { browser } from '$app/env';
 
 	type Props = {
 		search: string;
@@ -14,7 +15,8 @@
 	const id = $props.id();
 	let inputEl: HTMLInputElement;
 
-	const isMac = /Mac|iPhone|iPad/.test(navigator.userAgent);
+	// Not `userAgent`, as that's another device in the device mode of the dev tools
+	const isMac = browser && /Mac|iPhone|iPad/.test(navigator.platform);
 
 	const clearFilter = () => (search = '');
 
@@ -71,7 +73,8 @@
 	/>
 
 	<kbd>
-		[{#if !isMac}Ctrl-K{:else}⌘K{/if}]
+		<!-- The prerendered HTML can't know which one it is -->
+		{#if browser}[{isMac ? '⌘K' : 'Ctrl-K'}]{/if}
 	</kbd>
 
 	<button class="clear-filter" onclick={clearFilter} aria-label="clear filter">
