@@ -1,24 +1,55 @@
 :root {
-	--foldable-color: #cc7000;
-	--property-color: hotpink;
-	--link-color: #79b3ff;
-	--focus-color: #58b29a;
-	--hover-color: darkolivegreen;
-	--border-color: #444;
-	--module-bg-color: #192229;
-	--header-color: #212d36;
+	color-scheme: dark;
+
+	/* Surfaces: a mid-dark slate, light enough that dark shadows still read on it */
+	--dark-1: oklch(26% 0.018 265);
+	--dark-2: oklch(31% 0.022 265);
+	--dark-3: oklch(35% 0.025 265);
+	--dark-4: oklch(39% 0.028 265);
+
+	--highlight: oklch(68% 0.13 195);
+	--highlight-dark: oklch(from var(--highlight) 32% c h);
+	--highlight-contrast: oklch(from var(--highlight) 84% c h);
+
+	--gray: oklch(44% 0.025 265);
+	--light-gray: oklch(80% 0.015 265);
+	--white: oklch(95% 0.005 265);
+
+	--header-bg-color: var(--dark-2);
+	--body-bg-color: var(--dark-1);
+	--card-bg-color: var(--dark-3);
+	--card-hover-bg-color: var(--dark-4);
+	--border-color: var(--gray);
+
+	--text-color: var(--white);
+	--text-neutral-color: var(--light-gray);
+
+	--link-color: var(--highlight-contrast);
+
+	--font-mono: 'Courier New', Courier, monospace;
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	/* Floating card effect */
+	--card-shadow: 0 1px 3px oklch(0% 0 0 / 0.35), 0 2px 8px -2px oklch(0% 0 0 / 0.25);
+	--card-shadow-float:
+		0 1.4rem 2.5rem -0.8rem oklch(0% 0 0 / 0.6), 0 0.5rem 1rem -0.4rem oklch(0% 0 0 / 0.4),
+		0 0 1.5rem -0.4rem oklch(from var(--highlight) l c h / 0.3);
+	--card-float-scale: 1.02;
+	--card-transition:
+		scale 250ms var(--ease-out), box-shadow 250ms ease-out, border-color 200ms ease-out,
+		background-color 200ms ease-out;
 
 	font-family:
-		Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell,
-		"Open Sans", "Helvetica Neue", sans-serif;
-	font-size: 14px;
+		Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+		'Open Sans', 'Helvetica Neue', sans-serif;
+	font-size: 0.9rem;
 }
 
 body {
 	min-height: 100vh;
 	margin: 0;
-	background: #11181d;
-	color: whitesmoke;
+	background: var(--body-bg-color);
+	color: var(--text-color);
 }
 
 pre,
@@ -36,8 +67,53 @@ a {
 	transition: color 150ms linear;
 
 	&:hover,
-	&:focus {
-		color: var(--focus-color);
+	&:focus-visible {
+		outline: none;
+		text-decoration-line: underline;
+	}
+}
+
+button {
+	background: transparent;
+	border: none;
+	color: inherit;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	:not(:disabled) {
+		cursor: pointer;
+	}
+}
+
+/*
+ * Card <-> module page morph. The module page always has the attribute, the card only while
+ * navigating; see src/lib/utils/module-transition.ts
+ */
+[data-module-transition] {
+	view-transition-name: module-detail;
+}
+
+::view-transition-group(module-detail) {
+	animation-duration: 350ms;
+	animation-timing-function: var(--ease-out);
+}
+
+/* Keep both snapshots inside the morphing box, top-aligned, instead of spilling out */
+::view-transition-image-pair(module-detail) {
+	overflow: clip;
+	border-radius: 0.5rem;
+}
+
+::view-transition-old(module-detail),
+::view-transition-new(module-detail) {
+	animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--card-float-scale: 1;
 	}
 }
 
@@ -45,6 +121,7 @@ a {
 	scrollbar-width: thin;
 	scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 	scroll-behavior: smooth;
+	box-sizing: border-box;
 }
 
 *::-webkit-scrollbar {

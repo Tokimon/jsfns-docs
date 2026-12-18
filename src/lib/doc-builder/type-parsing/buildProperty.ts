@@ -1,40 +1,84 @@
 import type { JSONOutput } from 'typedoc';
 import { buildComment } from './buildComment.js';
-import { type TypeStringOptions, typeString } from './typeString.js';
+import { buildSummary } from './buildSummary.js';
+import { highlightType } from './markdown.js';
+import { type TypeStringOptions, typeString, withOptions } from './typeString.js';
+
+export type ParamData = {
+	name: string;
+	type: string;
+	optional: boolean;
+	defaultValue?: string;
+	description?: string;
+};
+
+/** A parameter or property, ready to be shown */
+export type PropertyDoc = {
+	name: string;
+	type: string; // highlighted html, including the default value
+	optional: boolean;
+	description?: string;
+};
 
 type PropertyLikeProp = {
 	name: string;
 	flags: JSONOutput.ReflectionFlags;
 	type?: JSONOutput.SomeType;
 	defaultValue?: string;
+	comment?: JSONOutput.Comment;
 };
 
-export function buildPropertyLike(prop: PropertyLikeProp, options: TypeStringOptions) {
-	const { name, flags, type, defaultValue } = prop;
-	const optional = flags.isOptional ? '?' : '';
-	const defVal = defaultValue ? ' = ' + defaultValue : '';
+const withDefault = ({ type, defaultValue }: ParamData) =>
+	defaultValue ? `${type} = ${defaultValue}` : type;
 
-	let str = type ? typeString(type, options) : 'unknown';
+export function buildParamData(prop: PropertyLikeProp, options: TypeStringOptions): ParamData {
+	const { name, flags, type, defaultValue, comment } = prop;
+	const description = comment ? buildSummary(comment.summary) : '';
 
-	str = `${str}${defVal}`;
-
-	return name === '__namedParameters' ? str : `${name}${optional}: ${str}`;
+	return {
+		name,
+		type: type ? typeString(type, options) : 'unknown',
+		optional: !!flags.isOptional,
+		...(defaultValue ? { defaultValue } : {}),
+		...(description ? { description } : {}),
+	};
 }
 
+/** Like `buildParamData`, but the description includes the comments from inside the type */
+export function buildPropertyData(
+	prop: JSONOutput.DeclarationReflection,
+	options: TypeStringOptions,
+): ParamData {
+	const comments = buildComment(prop.comment);
+	const data = withOptions(options, { commentExtractor: comments }, (opts) =>
+		buildParamData(prop, opts),
+	);
+
+	return { ...data, description: comments.join('\n') };
+}
+
+export const toPropertyDoc = (data: ParamData): PropertyDoc => ({
+	name: data.name,
+	type: highlightType(withDefault(data)),
+	optional: data.optional,
+	...(data.description ? { description: data.description } : {}),
+});
+
+export function formatParam(data: ParamData) {
+	const { name, optional } = data;
+	const type = withDefault(data);
+
+	return name === '__namedParameters' ? type : `${name}${optional ? '?' : ''}: ${type}`;
+}
+
+export const buildPropertyLike = (prop: PropertyLikeProp, options: TypeStringOptions) =>
+	formatParam(buildParamData(prop, options));
+
 export function buildProperty(prop: JSONOutput.DeclarationReflection, options: TypeStringOptions) {
-	const opts: Required<Pick<TypeStringOptions, 'commentExtractor' | 'hasFailure'>> = {
-		commentExtractor: [],
-		hasFailure: false,
-	};
-	if (prop.comment) opts.commentExtractor.push(...buildComment(prop.comment));
+	const data = buildPropertyData(prop, options);
+	const comment = data.description ? `// ${data.description.replaceAll('\n', '\n// ')}\n` : '';
 
-	let property = buildPropertyLike(prop, opts);
-	if (options && opts.hasFailure) options.hasFailure = true;
-
-	if (opts.commentExtractor.length)
-		property = '// ' + opts.commentExtractor.join('\n// ') + '\n' + property;
-
-	return property;
+	return comment + formatParam(data);
 }
 
 export function buildParam(prop: JSONOutput.ParameterReflection, options: TypeStringOptions) {

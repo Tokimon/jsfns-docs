@@ -1,51 +1,42 @@
 import type { JSONOutput } from 'typedoc';
-import { buildParam } from './buildProperty.js';
-import { buildSummary } from './buildSummary.js';
-import { TSCodeMarkdown } from './markdown.js';
+import { buildParamData, formatParam, type PropertyDoc, toPropertyDoc } from './buildProperty.js';
+import { highlightType } from './markdown.js';
 import { type TypeStringOptions, typeString } from './typeString.js';
 
-export const buildSignature = async (
+export type SignatureData = {
+	definition: string; // highlighted html
+	params: PropertyDoc[];
+	returnType: string; // highlighted html
+};
+
+export function buildSignature(
 	name: string,
 	signature: JSONOutput.SignatureReflection,
 	options: TypeStringOptions,
-) => {
+): SignatureData {
 	const { type, parameters, typeParameters } = signature;
-	const params = (parameters?.map((param) => buildParam(param, options)) ?? []).join(', ');
-
-	let typeDef = typeParameters
-		?.map((t) => {
-			if (!t.type) return t.name;
-
-			const str = typeString(t.type, options);
-
-			return `${t.name} extends ${str}`;
-		})
+	const generics = typeParameters
+		?.map((t) => (t.type ? `${t.name} extends ${typeString(t.type, options)}` : t.name))
 		.join(', ');
 
-	if (typeDef) typeDef = `<${typeDef}>`;
+	const params = parameters?.map((param) => buildParamData(param, options)) ?? [];
+	const returnType = type ? typeString(type, options) : 'void';
 
-	const paramComments = (parameters || []).reduce<Record<string, string>>(
-		(rec, { name, comment }) => {
-			const desc = buildSummary(comment?.summary);
-			if (desc) rec[name] = desc;
-			return rec;
-		},
-		{},
-	);
-
-	const str = type ? typeString(type, options) : 'void';
-
-	let md = await TSCodeMarkdown(`${name}${typeDef || ''}(${params}): ${str}`);
-
-	md = md.replaceAll(
+	const definition = highlightType(
+		`${name}${generics ? `<${generics}>` : ''}(${params.map(formatParam).join(', ')}): ${returnType}`,
+	).replaceAll(
 		/(class="hljs-attr")([^>]*>)([^<]*)(<)/g,
-		(_, _class, restOfTag, name, endTag) => {
-			let desc = paramComments[name as string] ?? '';
-			if (desc) desc = ` title="${desc}"`;
+		(_, _class, restOfTag, paramName, endTag) => {
+			const desc = params.find((p) => p.name === paramName)?.description ?? '';
+			const title = desc ? ` title="${desc}"` : '';
 
-			return _class + desc + restOfTag + name + endTag;
+			return _class + title + restOfTag + paramName + endTag;
 		},
 	);
 
-	return md;
-};
+	return {
+		definition: `<code class="hljs">${definition}</code>`,
+		params: params.map(toPropertyDoc),
+		returnType: highlightType(returnType),
+	};
+}

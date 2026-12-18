@@ -24,7 +24,8 @@ export async function buildTypedoc(packagePath: string): Promise<JSONOutput.Proj
 				entryPointStrategy: 'expand',
 				readme: 'none',
 				tsconfig: tempTsconfig,
-				exclude: ['**/index.d.ts'],
+				// A nested dependency would also change the path (and with that the name) of the modules
+				exclude: ['**/index.d.ts', '**/node_modules/@jsfns/*/node_modules/**'],
 				entryPoints: [packagePath],
 				treatWarningsAsErrors: true,
 			},

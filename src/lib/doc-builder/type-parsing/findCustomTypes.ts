@@ -1,46 +1,33 @@
 import type { JSONOutput } from 'typedoc';
 import { ReflectionKind } from 'typedoc/models';
-import { buildTypeAlias } from './buildTypeAlias.js';
-import { TSCodeMarkdown } from './markdown.js';
-import type { TypeStringOptions } from './typeString.js';
+import { buildTypeAlias, type CustomTypeEntry } from './buildTypeAlias.js';
+import { type TypeStringOptions, withOptions } from './typeString.js';
 
-const store = new Map<string, { type: string; moduleName: string }>();
+const store = new Map<string, { entry: CustomTypeEntry; references: Set<string> }>();
 
-function addCustomType(
-	type: JSONOutput.DeclarationReflection,
-	moduleName: string,
-	options: TypeStringOptions,
-) {
-	if (!store.has(type.name))
-		store.set(type.name, { type: buildTypeAlias(type, options), moduleName });
-}
+/** The custom types among `references`, followed by the types those refer to in turn */
+export function resolveCustomTypes(references: Iterable<string>) {
+	const names = new Set(references);
 
-export function getCustomTypesForModule(moduleName: string) {
-	const moduleTypes: string[] = [];
-
-	for (const entry of store.values()) {
-		if (entry.moduleName === moduleName) moduleTypes.push(entry.type);
+	// Names added along the way are visited too
+	for (const name of names) {
+		for (const nested of store.get(name)?.references ?? []) names.add(nested);
 	}
 
-	return moduleTypes.join('\n\n');
+	return Array.from(names).filter((name) => store.has(name));
 }
 
-export const getCustomTypes = () => {
-	const customTypes = Array.from(store.entries()).map(async ([name, { type, moduleName }]) => ({
-		name,
-		markdown: await TSCodeMarkdown(type),
-		moduleName,
-	}));
-
-	return Promise.all(customTypes);
-};
-
-export const isCustomType = (name: string) => store.has(name);
+export const getCustomTypes = () => Array.from(store.values(), ({ entry }) => entry);
 
 export function findCustomTypes(
 	module: JSONOutput.DeclarationReflection,
 	options: TypeStringOptions,
 ) {
-	for (const child of module.children ?? [])
-		if (child.kind === ReflectionKind.TypeAlias) addCustomType(child, module.name, options);
+	for (const child of module.children ?? []) {
+		if (child.kind !== ReflectionKind.TypeAlias || store.has(child.name)) continue;
+
+		const references = new Set<string>();
+		const entry = withOptions(options, { references }, (opts) => buildTypeAlias(child, opts));
+		store.set(child.name, { entry, references });
+	}
 }

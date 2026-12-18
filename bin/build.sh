@@ -11,14 +11,16 @@ for arg in "$@"; do
 done
 
 if [ ${#SPECS[@]} -gt 0 ]; then
-  pnpm add "${SPECS[@]}"
+  bun add --dev "${SPECS[@]}"
 else
-  pnpm --config.prefer-online=true update @jsfns/core @jsfns/web --latest
+  # The alias is the core package used by the site itself (for the search), so it
+  # stays on the latest version when building the docs of an older one
+  bun update --no-cache --latest @jsfns/core @jsfns/web jsfns-core-latest
 fi
 
-pnpm exec svelte-kit sync
-pnpm run build-data
-pnpm exec vite build
+bun x svelte-kit sync
+bun run build-data
+bun x vite build
 
-git checkout HEAD -- package.json pnpm-lock.yaml
-pnpm install
+git checkout HEAD -- package.json bun.lock
+bun install
