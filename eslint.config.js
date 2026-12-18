@@ -20,6 +20,9 @@ export default ts.config(
 		rules: {
 			'no-unused-vars': 'off',
 			'@typescript-eslint/no-unused-vars': 'error',
+			// The Svelte version knows that a `$bindable` prop has to be destructured with `let`
+			'prefer-const': 'off',
+			'svelte/prefer-const': 'error',
 			// {@html} renders typedoc/markdown output generated at build time, not user input
 			'svelte/no-at-html-tags': 'off',
 		},

@@ -1,10 +1,17 @@
 <script lang="ts">
-	import type { ResolvedPathname } from "$app/types";
-	import type { ModuleEntry } from "#lib/doc-builder/type-parsing/prepareModules.js";
+	import { resolve } from "$app/paths";
+	import type { ModuleListEntry } from "#lib/doc-builder/building/splitData.js";
+	import { toOverloadParam } from "#lib/utils/overload.js";
+	import CallSignature from "./call-signature.svelte";
+	import ShortcutHint from "./shortcut-hint.svelte";
 	import ArrowLeft from "./icons/arrow-left.svelte";
 
-	const { module, href }: { module: ModuleEntry; href: ResolvedPathname } =
-		$props();
+	type Props = {
+		module: ModuleListEntry;
+		packageName: string;
+		version: string;
+	};
+	const { module, packageName, version }: Props = $props();
 
 	let funcIndex = $state(0);
 	const func = $derived(module.functions[funcIndex]);
@@ -37,8 +44,12 @@
 <div class="module" data-module={module.name}>
 	<a
 		class="module-link"
-		//  eslint-disable-next-line svelte/no-navigation-without-resolve
-		href={funcIndex > 0 ? `${href}/${funcIndex + 1}` : href}
+		href={resolve("/[package]/[version]/[module]/[[overload]]", {
+			package: packageName,
+			version,
+			module: module.name,
+			overload: toOverloadParam(funcIndex),
+		})}
 		id={module.name}
 		data-sveltekit-reset="false"
 		aria-label={module.name}
@@ -49,9 +60,7 @@
 	{#if func}
 		<div class="signature">
 			<h3 class="definition">
-				{func.name}({#each func.params as param, index (index)}
-					{index > 0 ? ", " : ""}<b>{param.name}</b>
-				{/each})
+				<CallSignature name={func.name} params={func.params} />
 			</h3>
 
 			{#if maxIndex > 0}
@@ -80,9 +89,7 @@
 						<ArrowLeft />
 					</button>
 
-					<span class="shortcut-hint" aria-hidden="true">
-						<kbd>⇧</kbd><kbd>←</kbd><kbd>→</kbd>
-					</span>
+					<ShortcutHint keys={["⇧ + ← / →"]} />
 				</div>
 			{/if}
 		</div>
@@ -120,15 +127,14 @@
 			border-color: var(--highlight);
 			box-shadow: var(--card-shadow-float);
 
-			.definition b {
-				color: var(--highlight-contrast);
+			.definition {
+				--param-color: var(--highlight-contrast);
 			}
 		}
 
 		/* Only for keyboard focus: that's when the shortcut is usable */
-		&:has(.module-link:focus-visible) .shortcut-hint {
-			opacity: 1;
-			translate: 0 0;
+		&:has(.module-link:focus-visible) {
+			--shortcut-hint-shown: 1;
 		}
 
 		.module-link {
@@ -168,15 +174,9 @@
 			white-space: nowrap;
 			text-overflow: ellipsis;
 			padding: 1rem 0 1rem 1.6rem;
-			font-family: "Courier New", Courier, monospace;
+			font-family: var(--font-mono);
 			font-size: 1.6rem;
 			font-weight: 400;
-
-			b {
-				font-size: 1.3rem;
-				color: var(--light-gray);
-				font-weight: normal;
-			}
 		}
 
 		.summary {
@@ -203,32 +203,10 @@
 			text-align: center;
 		}
 
-		.shortcut-hint {
+		.overloads :global(.shortcut-hint) {
 			position: absolute;
 			inset: calc(100% + 0.4rem) 0 auto auto;
 			z-index: 1;
-			display: flex;
-			gap: 0.2rem;
-			padding: 0.2rem 0.3rem;
-			border-radius: 0.3rem;
-			background: var(--dark-1);
-			box-shadow: var(--card-shadow);
-			opacity: 0;
-			translate: 0 -0.2rem;
-			pointer-events: none;
-			transition:
-				opacity 150ms ease-out,
-				translate 150ms ease-out;
-
-			kbd {
-				font: inherit;
-				font-size: 0.75rem;
-				line-height: 1;
-				padding: 0.15rem 0.3rem;
-				border: 1px solid var(--border-color);
-				border-radius: 0.2rem;
-				color: var(--light-gray);
-			}
 		}
 
 		.prev-item-button,

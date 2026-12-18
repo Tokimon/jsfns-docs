@@ -1,3 +1,4 @@
+import { prefersReducedMotion } from 'svelte/motion';
 import { onNavigate } from '$app/navigation';
 
 type OnNavigate = Parameters<Parameters<typeof onNavigate>[0]>[0];
@@ -5,14 +6,9 @@ type OnNavigate = Parameters<Parameters<typeof onNavigate>[0]>[0];
 const LIST_ROUTE = '/[package]/[version]';
 const MODULE_ROUTE = '/[package]/[version]/[module]/[[overload]]';
 
-/** Shared by the clicked card and the module page, so the browser morphs one into the other */
-export const MODULE_TRANSITION_NAME = 'module-detail';
-
-const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function setTransitionName(elm: HTMLElement | null, name: string | null) {
-	if (elm) elm.style.viewTransitionName = name ?? '';
-}
+/** Marked elements share a transition name (see global.css), so the browser morphs one into the other */
+const markForTransition = (card: HTMLElement | null, marked: boolean) =>
+	card?.toggleAttribute('data-module-transition', marked);
 
 /** Is this navigation opening or closing a module page within the same package version? */
 function getDirection({ from, to }: OnNavigate) {
@@ -52,21 +48,21 @@ export function setupModuleTransition(findCard: (module: string) => HTMLElement 
 					link?.focus({ preventScroll: true });
 				};
 
-		if (!document.startViewTransition || prefersReducedMotion()) return afterUpdate;
+		if (!document.startViewTransition || prefersReducedMotion.current) return afterUpdate;
 
 		return new Promise((resolveNavigation) => {
 			// Opening: the card is the "before" image. Closing: it's the "after" image.
-			if (opening) setTransitionName(card, MODULE_TRANSITION_NAME);
+			if (opening) markForTransition(card, true);
 
 			const transition = document.startViewTransition(async () => {
 				resolveNavigation(afterUpdate);
 				await navigation.complete;
 
-				// The module page now carries the name, so the card must give it up (or take it back)
-				setTransitionName(card, opening ? null : MODULE_TRANSITION_NAME);
+				// The module page is marked too, so the card can only be when that page is gone
+				markForTransition(card, !opening);
 			});
 
-			const cleanup = () => setTransitionName(card, null);
+			const cleanup = () => markForTransition(card, false);
 			transition.finished.then(cleanup, cleanup);
 		});
 	});

@@ -1,50 +1,65 @@
 <script lang="ts">
-	import CloseIcon from '#lib/components/icons/close-icon.svelte';
-	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
-	import { highlightGenerics, highlightType } from '#lib/utils/highlight-type.js';
-	import { getReferencedTypes } from '#lib/utils/referenced-types.js';
-	import type { PageProps } from './$types.js';
+	import CallSignature from "#lib/components/call-signature.svelte";
+	import CloseIcon from "#lib/components/icons/close-icon.svelte";
+	import ShortcutHint from "#lib/components/shortcut-hint.svelte";
+	import { afterNavigate, beforeNavigate } from "$app/navigation";
+	import { resolve } from "$app/paths";
+	import { toOverloadParam } from "#lib/utils/overload.js";
+	import type { PropertyDoc } from "#lib/doc-builder/type-parsing/buildProperty.js";
+	import type { PageProps } from "./$types.js";
 
 	const { data, params }: PageProps = $props();
 
 	const functions = $derived(data.module.functions);
 
 	const active = $derived(functions[data.overloadIndex]);
-	const types = $derived(active ? getReferencedTypes(active.definition, data.customTypes) : []);
-
-	// The label is redundant here: the return type is listed as "returns"
-	const returns = $derived(
-		active?.descriptions.replace('<span class="hljs-doctag">@returns</span> : ', ''),
+	const types = $derived(
+		(active?.types ?? []).flatMap(
+			(name) => data.customTypes.find((type) => type.name === name) ?? [],
+		),
 	);
-
-	// "Closing" is navigating back to the module list
-	const listParams = $derived({ package: params.package, version: params.version });
 
 	let dialog: HTMLDialogElement | undefined = $state();
 	let closeLink: HTMLAnchorElement | undefined = $state();
+	const overloadLinks: HTMLAnchorElement[] = $state([]);
 
-	afterNavigate(({ from, to }) => {
-		// Another module, not just another overload
-		if (from?.url.pathname !== to?.url.pathname) {
-			dialog?.scrollTo({ top: 0, behavior: 'instant' });
-		}
+	// Safari loses the scroll position when the content changes, so it's put back explicitly
+	let scrollTop = 0;
+	beforeNavigate(() => {
+		scrollTop = dialog?.scrollTop ?? 0;
 	});
 
-	const isEditable = (elm: EventTarget | null) =>
-		elm instanceof HTMLElement && (elm.isContentEditable || elm.matches('input, textarea, select'));
+	afterNavigate(({ from, to }) => {
+		// From the top for another module, at the same place for another overload
+		const top = from?.params?.module === to?.params?.module ? scrollTop : 0;
+		dialog?.scrollTo({ top, behavior: "instant" });
+	});
+
+	/** Shift+Up/Down: the overload above or below, like Shift+Left/Right on a card of the list */
+	const overloadSteps: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
 	/**
-	 * Escape does exactly what clicking the × does. Listened for in the capture phase, so it
-	 * runs before other handlers can swallow the key. It leaves Escape alone in text fields (the
-	 * search clears itself) and while a popover is open (version list), so Escape closes that first.
+	 * The keys do exactly what clicking the × or an overload does. Listened for in the capture
+	 * phase, so it runs before other handlers can swallow the key. It leaves the keys alone while
+	 * a popover is open (version list), so Escape closes that first.
 	 */
 	function onWindowKeydown(e: KeyboardEvent) {
-		if (e.key !== 'Escape' || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-		if (isEditable(e.target) || document.querySelector(':popover-open')) return;
+		if (e.altKey || e.ctrlKey || e.metaKey) return;
+		if (document.querySelector(":popover-open")) return;
 
-		e.preventDefault();
-		closeLink?.click();
+		if (e.key === "Escape" && !e.shiftKey) {
+			e.preventDefault();
+			closeLink?.click();
+			return;
+		}
+
+		const step = overloadSteps[e.key];
+		const link =
+			step && e.shiftKey ? overloadLinks[data.overloadIndex + step] : undefined;
+
+		// Also at the first or last one, so it doesn't select text instead
+		if (step && e.shiftKey && functions.length > 1) e.preventDefault();
+		link?.click();
 	}
 
 	// The card that opened this page is now inert, so move focus into the page
@@ -56,27 +71,48 @@
 <svelte:window onkeydowncapture={onWindowKeydown} />
 
 {#snippet call({ name, params }: (typeof functions)[number])}
-	{name}({#each params as param, index (index)}
-		{index > 0 ? ', ' : ''}<b>{param.name}</b>
-	{/each})
+	<CallSignature {name} params={params.map((param) => param.name)} />
+{/snippet}
+
+{#snippet properties(list: PropertyDoc[])}
+	{#each list as { name, optional, type, description } (name)}
+		<dt>{name}{optional ? "?" : ""}</dt>
+		<dd>
+			<code>{@html type}</code>
+			{description}
+		</dd>
+	{/each}
 {/snippet}
 
 <!--
 	A non-modal dialog laid over the module list only (it's anchored to it), so the header
-	stays visible and usable. `open` puts it in the prerendered HTML for direct visits.
+	stays visible and usable (except for the search, as that's for the list). `open` puts it in
+	the prerendered HTML for direct visits.
 -->
-<dialog open tabindex="-1" bind:this={dialog} {@attach takeFocus} aria-labelledby="module-title">
+<dialog
+	open
+	tabindex="-1"
+	bind:this={dialog}
+	{@attach takeFocus}
+	aria-labelledby="module-title"
+	data-module-transition
+>
 	<header>
 		<h2 id="module-title">{data.module.name}</h2>
 
+		{#if functions.length > 1}
+			<ShortcutHint keys={["⇧ + ↑ / ↓"]} />
+		{/if}
+
+		<!-- "Closing" is navigating back to the module list -->
 		<a
 			bind:this={closeLink}
 			class="close"
-			href={resolve('/[package]/[version]', listParams)}
+			href={resolve("/[package]/[version]", params)}
 			data-sveltekit-reset="false"
 			aria-label="Back to all modules"
 		>
-			<CloseIcon class="icon" />
+			<CloseIcon />
 		</a>
 	</header>
 
@@ -84,23 +120,23 @@
 		<h3 class:active={index === data.overloadIndex}>
 			{#if functions.length > 1}
 				<a
-					href={resolve('/[package]/[version]/[module]/[[overload]]', {
+					bind:this={overloadLinks[index]}
+					href={resolve("/[package]/[version]/[module]/[[overload]]", {
 						...params,
-						overload: index > 0 ? `${index + 1}` : undefined,
+						overload: toOverloadParam(index),
 					})}
-					aria-current={index === data.overloadIndex ? 'true' : undefined}
+					aria-current={index === data.overloadIndex ? "true" : undefined}
 					data-sveltekit-replacestate
 					data-sveltekit-reset="false"
 				>
 					{@render call(func)}
 				</a>
-				<small>→ {@html highlightType(func.returnType)}</small>
+				<small>→ {@html func.returnType}</small>
 			{:else}
 				{@render call(func)}
 			{/if}
 
-			<!-- Without its <pre>, which isn't allowed in a heading -->
-			{@html highlightGenerics(func.definition.replaceAll(/<\/?pre>/g, ''))}
+			{@html func.definition}
 		</h3>
 	{:else}
 		<p>There is no signature documentation for this module.</p>
@@ -114,40 +150,22 @@
 				<aside>{@html remark}</aside>
 			{/each}
 
-			<h3>{active.params.length ? 'Parameters' : 'Returns'}</h3>
+			<h3>{active.params.length ? "Parameters" : "Returns"}</h3>
 			<dl>
-				{#each active.params as param (param.name)}
-					<dt>{param.name}{param.optional ? '?' : ''}</dt>
-					<dd>
-						<code
-							>{@html highlightType(
-								param.type + (param.defaultValue ? ` = ${param.defaultValue}` : ''),
-							)}</code
-						>
-						{param.description}
-					</dd>
-				{/each}
+				{@render properties(active.params)}
 
 				<dt class="returns">returns</dt>
-				<dd><code>{@html highlightType(active.returnType)}</code>{@html returns}</dd>
+				<dd><code>{@html active.returnType}</code>{@html active.returns}</dd>
 			</dl>
 
 			{#if types.length}
 				<h3>Types</h3>
-				{#each types as { name, code, base, properties } (name)}
-					<h4>{@html highlightType(base ? `${name} extends ${base}` : name)}</h4>
-					{#if properties.length}
-						<dl class="properties">
-							{#each properties as { name, type, description } (name)}
-								<dt>{name}</dt>
-								<dd>
-									<code>{@html highlightType(type)}</code>
-									{description}
-								</dd>
-							{/each}
-						</dl>
+				{#each types as type (type.name)}
+					<h4>{@html type.title}</h4>
+					{#if type.code}
+						<code class="properties">{@html type.code}</code>
 					{:else}
-						<code class="properties">{@html highlightType(code)}</code>
+						<dl class="properties">{@render properties(type.properties)}</dl>
 					{/if}
 				{/each}
 			{/if}
@@ -190,8 +208,6 @@
 		outline: none;
 		background-color: var(--card-bg-color);
 		color: var(--text-color);
-		/* Same name as the clicked card while navigating; see module-transition.ts */
-		view-transition-name: module-detail;
 
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -223,6 +239,11 @@
 		box-shadow: var(--card-shadow);
 	}
 
+	/* Like on the cards of the list, only on keyboard focus. Opening the page focuses the dialog */
+	dialog:is(:focus-visible, :has(:focus-visible)) {
+		--shortcut-hint-shown: 1;
+	}
+
 	h2 {
 		flex: 1 1 auto;
 		min-width: 0;
@@ -230,7 +251,7 @@
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		font-size: 1.7rem;
-		font-family: 'Courier New', Courier, monospace;
+		font-family: var(--font-mono);
 		font-weight: normal;
 	}
 
@@ -241,7 +262,7 @@
 		border: 1px solid transparent;
 		border-radius: 0.5rem;
 		background: var(--dark-1);
-		font-family: 'Courier New', Courier, monospace;
+		font-family: var(--font-mono);
 		font-size: 1.2rem;
 		font-weight: 400;
 		overflow: hidden;
@@ -256,7 +277,7 @@
 		 * below moves. So everything that affects the height changes evenly and at the same time
 		 * (`allow-discrete` makes both switch between wrapping or not halfway).
 		 */
-		transition: var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1) allow-discrete;
+		transition: var(--duration) var(--ease-out) allow-discrete;
 		transition-property: font-size, padding, border-color, text-wrap-mode;
 		/* The band itself shows that it's tapped */
 		-webkit-tap-highlight-color: transparent;
@@ -271,7 +292,7 @@
 
 			/* The whole band is clickable */
 			&:not([aria-current])::after {
-				content: '';
+				content: "";
 				position: absolute;
 				inset: 0;
 			}
@@ -281,17 +302,12 @@
 			}
 		}
 
-		b {
-			font-size: 0.8em;
-			font-weight: normal;
-			color: var(--light-gray);
-		}
-
 		small {
 			font-size: 0.8em;
 			color: var(--light-gray);
 			/* Comes back when the band is almost closed, or the still large name would wrap */
-			transition: font-size calc(var(--duration) / 2) calc(var(--duration) / 2) ease-out;
+			transition: font-size calc(var(--duration) / 2) calc(var(--duration) / 2)
+				ease-out;
 		}
 
 		/* The full signature, only shown for the open overload */
@@ -308,17 +324,14 @@
 			opacity: 0;
 			background: none;
 			font-size: 1rem;
-			transition: var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition: var(--duration) var(--ease-out);
 			transition-property: height, margin, opacity, visibility;
 		}
 
 		/* A hint of the border it gets when it's open */
 		&:not(.active):hover {
 			border-color: var(--border-color);
-
-			b {
-				color: var(--highlight-contrast);
-			}
+			--param-color: var(--highlight-contrast);
 		}
 
 		&:has(a:focus-visible) {
@@ -367,9 +380,8 @@
 		color: var(--white);
 		transition: background-color 150ms ease-out;
 
-		:global(.icon) {
+		:global(svg) {
 			width: 1.7rem;
-			fill: currentColor;
 			transition: rotate 0.2s;
 		}
 
@@ -379,7 +391,7 @@
 			color: var(--highlight-contrast);
 			background-color: oklch(from var(--highlight-dark) l c h / 50%);
 
-			:global(.icon) {
+			:global(svg) {
 				rotate: 90deg;
 			}
 		}
@@ -431,7 +443,7 @@
 		border-inline-start: 3px solid var(--highlight);
 
 		&::before {
-			content: 'Note';
+			content: "Note";
 			font-size: 0.8em;
 			text-transform: uppercase;
 			color: var(--highlight-contrast);
@@ -447,7 +459,7 @@
 
 	dt,
 	h4 {
-		font-family: 'Courier New', Courier, monospace;
+		font-family: var(--font-mono);
 		overflow-wrap: anywhere;
 	}
 
@@ -465,6 +477,8 @@
 
 	dd > code,
 	code.properties {
+		/* Object types have a property or comment per line */
+		white-space: pre-wrap;
 		overflow-wrap: anywhere;
 	}
 

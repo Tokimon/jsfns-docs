@@ -19,8 +19,24 @@ import { buildUnion } from './buildUnion.js';
 export type TypeStringOptions = {
 	nonNull?: boolean;
 	commentExtractor?: string[];
+	/** Collects the names of all types that are referred to */
+	references?: Set<string>;
 	hasFailure: boolean;
 };
+
+/** Build a part of a type with other options, but still register references and failures */
+export function withOptions<T>(
+	parent: TypeStringOptions,
+	options: Omit<TypeStringOptions, 'hasFailure'>,
+	build: (options: TypeStringOptions) => T,
+) {
+	const opts = { references: parent.references, ...options, hasFailure: false };
+	const result = build(opts);
+	if (opts.hasFailure) parent.hasFailure = true;
+
+	return result;
+}
+
 export type TypeStringFunction = (
 	type: JSONOutput.SomeType,
 	options: TypeStringOptions,

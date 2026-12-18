@@ -1,57 +1,42 @@
 import type { JSONOutput } from 'typedoc';
-import { buildParamData, type ParamData } from './buildProperty.js';
-import { TSCodeMarkdown } from './markdown.js';
+import { buildParamData, formatParam, type PropertyDoc, toPropertyDoc } from './buildProperty.js';
+import { highlightType } from './markdown.js';
 import { type TypeStringOptions, typeString } from './typeString.js';
 
 export type SignatureData = {
-	definition: string; // markdown html
-	params: ParamData[];
-	returnType: string;
-	typeParameters?: string;
+	definition: string; // highlighted html
+	params: PropertyDoc[];
+	returnType: string; // highlighted html
 };
 
-function formatParam({ name, type, optional, defaultValue }: ParamData) {
-	const defVal = defaultValue ? ` = ${defaultValue}` : '';
-
-	return name === '__namedParameters'
-		? `${type}${defVal}`
-		: `${name}${optional ? '?' : ''}: ${type}${defVal}`;
-}
-
-export const buildSignature = async (
+export function buildSignature(
 	name: string,
 	signature: JSONOutput.SignatureReflection,
 	options: TypeStringOptions,
-): Promise<SignatureData> => {
+): SignatureData {
 	const { type, parameters, typeParameters } = signature;
-	const paramsData = parameters?.map((param) => buildParamData(param, options)) ?? [];
-	const params = paramsData.map(formatParam).join(', ');
-
-	let typeDef = typeParameters
-		?.map((t) => {
-			if (!t.type) return t.name;
-
-			const str = typeString(t.type, options);
-
-			return `${t.name} extends ${str}`;
-		})
+	const generics = typeParameters
+		?.map((t) => (t.type ? `${t.name} extends ${typeString(t.type, options)}` : t.name))
 		.join(', ');
 
-	if (typeDef) typeDef = `<${typeDef}>`;
-
+	const params = parameters?.map((param) => buildParamData(param, options)) ?? [];
 	const returnType = type ? typeString(type, options) : 'void';
 
-	let md = await TSCodeMarkdown(`${name}${typeDef || ''}(${params}): ${returnType}`);
-
-	md = md.replaceAll(
+	const definition = highlightType(
+		`${name}${generics ? `<${generics}>` : ''}(${params.map(formatParam).join(', ')}): ${returnType}`,
+	).replaceAll(
 		/(class="hljs-attr")([^>]*>)([^<]*)(<)/g,
 		(_, _class, restOfTag, paramName, endTag) => {
-			const desc = paramsData.find((p) => p.name === paramName)?.description ?? '';
+			const desc = params.find((p) => p.name === paramName)?.description ?? '';
 			const title = desc ? ` title="${desc}"` : '';
 
 			return _class + title + restOfTag + paramName + endTag;
 		},
 	);
 
-	return { definition: md, params: paramsData, returnType, typeParameters: typeDef };
-};
+	return {
+		definition: `<code class="hljs">${definition}</code>`,
+		params: params.map(toPropertyDoc),
+		returnType: highlightType(returnType),
+	};
+}

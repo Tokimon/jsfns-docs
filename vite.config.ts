@@ -37,6 +37,6 @@ export default defineConfig({
 		__VERSIONS__: JSON.stringify(versions),
 	},
 	ssr: {
-		noExternal: ['@jsfns/core', '@jsfns/web'],
+		noExternal: ['jsfns-core-latest'],
 	},
 });

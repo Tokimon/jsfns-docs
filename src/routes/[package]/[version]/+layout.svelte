@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { fuzzySearch } from '@jsfns/core/fuzzySearch';
-	import { resolve } from '$app/paths';
+	import { fuzzySearch } from 'jsfns-core-latest/fuzzySearch';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import ModuleSection from '#lib/components/module-section.svelte';
 	import PackageVersion from '#lib/components/package-version.svelte';
@@ -13,6 +13,8 @@
 
 	const { data, children } = $props();
 
+	const modulePageOpen = $derived(page.params.module !== undefined);
+
 	let search = $state('');
 	const modules = $derived(
 		search ? data.modules.filter((m) => fuzzySearch(m.name, search)) : data.modules,
@@ -24,13 +26,23 @@
 		(name) => modulesEl?.querySelector<HTMLElement>(`[data-module="${CSS.escape(name)}"]`) ?? null,
 	);
 
-	function focusFirstModule() {
+	function focusFirstModule(options?: FocusOptions) {
 		const first = modulesEl?.querySelector<HTMLElement>('.module-link');
 		if (!first) return;
 
-		first.focus({ preventScroll: true });
+		first.focus({ preventScroll: true, ...options });
 		first.closest('li')?.scrollIntoView({ block: 'nearest' });
 	}
+
+	// On arriving at the list, the arrow keys work right away. Not when closing a module page,
+	// as that puts the focus back on its card, nor when the focus is somewhere already.
+	afterNavigate(({ from }) => {
+		if (modulePageOpen || from?.params?.module) return;
+		if (document.activeElement && document.activeElement !== document.body) return;
+
+		// Without the focus style, which would look like a hovered card until a key is pressed
+		focusFirstModule({ focusVisible: false });
+	});
 
 	function handleArrowNavigation(e: KeyboardEvent) {
 		if (!isArrowKey(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -63,11 +75,7 @@
 	<header class="header">
 		<PageTitle packageName={data.packageName} />
 
-		<SearchInput
-			bind:search
-			onarrowdown={focusFirstModule}
-			style="margin-inline: auto; flex: 1 1 auto;"
-		/>
+		<SearchInput bind:search onarrowdown={focusFirstModule} disabled={modulePageOpen} />
 
 		<PackageVersion
 			packageName={data.packageName}
@@ -92,29 +100,15 @@
 		</a>
 	</header>
 
-	<!-- <ModuleMenu
-		modules={data.modules}
-		open={menuOpen}
-		onclose={() => (menuOpen = false)}
-		bind:navEl={menuNav}
-	/> -->
-
 	<ul
 		class="modules"
 		bind:this={modulesEl}
-		inert={page.params.module !== undefined}
+		inert={modulePageOpen}
 		onkeydown={handleArrowNavigation}
 	>
 		{#each modules as module (module.name)}
 			<li>
-				<ModuleSection
-					{module}
-					href={resolve('/[package]/[version]/[module]/[[overload]]', {
-						package: data.packageName,
-						version: data.version,
-						module: module.name,
-					})}
-				/>
+				<ModuleSection {module} packageName={data.packageName} version={data.version} />
 			</li>
 		{/each}
 	</ul>
@@ -151,6 +145,12 @@
 
 	.repository {
 		flex: 0 0 auto;
+		border-radius: 0.3rem;
+
+		&:focus-visible {
+			outline: 2px solid var(--highlight-contrast);
+			outline-offset: 3px;
+		}
 	}
 
 	.repository img {

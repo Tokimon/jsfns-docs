@@ -13,7 +13,9 @@ done
 if [ ${#SPECS[@]} -gt 0 ]; then
   bun add --dev "${SPECS[@]}"
 else
-  bun update --no-cache --latest @jsfns/core @jsfns/web
+  # The alias is the core package used by the site itself (for the search), so it
+  # stays on the latest version when building the docs of an older one
+  bun update --no-cache --latest @jsfns/core @jsfns/web jsfns-core-latest
 fi
 
 bun x svelte-kit sync

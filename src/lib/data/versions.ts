@@ -19,9 +19,7 @@ export function getVersions() {
 
 	for (const entry of readdirSync(dataPath, { withFileTypes: true })) {
 		if (!entry.isDirectory()) continue;
-		versions[entry.name] = readdirSync(`${dataPath}/${entry.name}`)
-			.map((f) => f.slice(0, -5))
-			.sort(semverCompare);
+		versions[entry.name] = readdirSync(`${dataPath}/${entry.name}`).sort(semverCompare);
 	}
 
 	return versions;

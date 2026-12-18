@@ -5,12 +5,11 @@
 
 	type Props = {
 		search: string;
-		style: string;
 		/** Called when ArrowDown is pressed in the field, e.g. to move focus to the results */
 		onarrowdown?: () => void;
+		disabled?: boolean;
 	};
-	// eslint-disable-next-line prefer-const
-	let { style, search = $bindable(), onarrowdown }: Props = $props();
+	let { search = $bindable(), onarrowdown, disabled = false }: Props = $props();
 
 	const id = $props.id();
 	let inputEl: HTMLInputElement;
@@ -22,7 +21,7 @@
 
 	function onInputKeydown(e: KeyboardEvent) {
 		const hasModifier = e.ctrlKey || e.metaKey || e.altKey;
-		if (hasModifier || !inputEl) return;
+		if (hasModifier) return;
 
 		if (e.key === 'ArrowDown' && onarrowdown && !e.shiftKey) {
 			e.preventDefault();
@@ -30,20 +29,16 @@
 			return;
 		}
 
-		const isDelete = e.key === 'Delete';
-		const isEscape = e.key === 'Escape';
-
-		if (isDelete || isEscape) {
+		if (e.key === 'Delete' || e.key === 'Escape') {
 			e.preventDefault();
 			clearFilter();
 
-			if (isDelete) inputEl.focus();
-			else inputEl.blur();
+			if (e.key === 'Escape') inputEl.blur();
 		}
 	}
 
 	function onWindowKeyDown(e: KeyboardEvent) {
-		if (e.repeat) return;
+		if (e.repeat || disabled) return;
 
 		const hasModifier = isMac ? e.metaKey : e.ctrlKey;
 
@@ -59,9 +54,10 @@
 <!-- Only on narrow screens: focusing the field is what shows it, so ⌘K and Tab do that too -->
 <label class="toggle" for={id}><SearchIcon /></label>
 
-<label class="field" {style}>
+<label class="field">
 	<input
 		{id}
+		{disabled}
 		aria-label="Search modules"
 		name="menu-filter"
 		type="text"
@@ -77,8 +73,15 @@
 		{#if browser}[{isMac ? '⌘K' : 'Ctrl-K'}]{/if}
 	</kbd>
 
-	<button class="clear-filter" onclick={clearFilter} aria-label="clear filter">
-		<CloseIcon style="fill: currentColor;" />
+	<!-- Safari doesn't focus a clicked button, so the field has to keep the focus or the button hides -->
+	<button
+		class="clear-filter"
+		{disabled}
+		onmousedown={(e) => e.preventDefault()}
+		onclick={clearFilter}
+		aria-label="clear filter"
+	>
+		<CloseIcon />
 	</button>
 </label>
 
@@ -95,13 +98,21 @@
 		}
 	}
 
+	/* Same as the list, which is disabled together with the search */
+	.field:has(input:disabled),
+	.toggle:has(+ .field input:disabled) {
+		opacity: 0.4;
+		pointer-events: none;
+	}
+
 	.field {
 		display: grid;
 		grid-template-columns: 1fr auto;
 		align-items: center;
 		border: 1px solid var(--highlight);
 		border-radius: 0.5rem;
-		align-items: center;
+		flex: 1 1 auto;
+		margin-inline: auto;
 		min-width: 20rem;
 		max-width: 35rem;
 
@@ -194,8 +205,8 @@
 			/* The negative inset leaves room for the shadow */
 			clip-path: inset(0 0 -1rem);
 			transition:
-				translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-				clip-path 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+				translate 250ms var(--ease-out),
+				clip-path 250ms var(--ease-out);
 
 			/* Hidden, but still focusable. The part that would be on top of the bar is clipped */
 			&:not(:focus-within) {

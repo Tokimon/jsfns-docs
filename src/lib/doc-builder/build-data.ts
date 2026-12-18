@@ -2,6 +2,7 @@ import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { buildTypedoc } from './building/buildTypedoc.js';
 import { getCustomTypes } from './type-parsing/findCustomTypes.js';
+import { splitData } from './building/splitData.js';
 import { prepareModules } from './type-parsing/prepareModules.js';
 import type { TypeStringOptions } from './type-parsing/typeString.js';
 import * as color from './utils/color.js';
@@ -44,17 +45,13 @@ async function build(packageName: string) {
 
 	logSuccess('types parsed');
 
-	const customTypes = await getCustomTypes();
+	const versionDataPath = join(dataPath, packageName, majorVersion);
+	await mkdir(versionDataPath, { recursive: true });
 
-	const packageDataPath = join(dataPath, packageName);
-	await mkdir(packageDataPath, { recursive: true });
-
-	await writeFile(
-		join(packageDataPath, majorVersion + '.json'),
-		JSON.stringify({ modules, customTypes }, null, 2),
-	);
-
-	logSuccess(`${color.blue(packageName + '/' + majorVersion)}.json written`);
+	for (const [name, data] of Object.entries(splitData(modules, getCustomTypes()))) {
+		await writeFile(join(versionDataPath, name + '.json'), JSON.stringify(data, null, 2));
+		logSuccess(`${color.blue(`${packageName}/${majorVersion}/${name}`)}.json written`);
+	}
 
 	logBox(`${color.blue(packageName)} ${color.yellow('data')} generation complete`, 2);
 }
