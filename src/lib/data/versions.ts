@@ -19,7 +19,11 @@ export function getVersions() {
 
 	for (const entry of readdirSync(dataPath, { withFileTypes: true })) {
 		if (!entry.isDirectory()) continue;
-		versions[entry.name] = readdirSync(`${dataPath}/${entry.name}`).sort(semverCompare);
+		// Only the version folders, not files like .DS_Store
+		versions[entry.name] = readdirSync(`${dataPath}/${entry.name}`, { withFileTypes: true })
+			.filter((version) => version.isDirectory())
+			.map((version) => version.name)
+			.sort(semverCompare);
 	}
 
 	return versions;

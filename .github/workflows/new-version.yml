@@ -48,3 +48,17 @@ jobs:
           external_repository: Tokimon/jsfns
           publish_branch: gh-pages
           publish_dir: ./docs
+
+      # The deploy replaces all of gh-pages, so the data of every version has to stay in this
+      # repository, or the next build would leave out the version built now
+      - name: Keep the data of the new version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/lib/data
+          if git diff --cached --quiet; then
+            echo "No new docs data"
+          else
+            git commit -m "Docs data for the latest @jsfns versions"
+            git push
+          fi

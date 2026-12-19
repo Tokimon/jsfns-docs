@@ -1,7 +1,7 @@
 import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { buildTypedoc } from './building/buildTypedoc.js';
-import { getCustomTypes } from './type-parsing/findCustomTypes.js';
+import { getCustomTypes, startPackage } from './type-parsing/findCustomTypes.js';
 import { splitData } from './building/splitData.js';
 import { prepareModules } from './type-parsing/prepareModules.js';
 import type { TypeStringOptions } from './type-parsing/typeString.js';
@@ -37,6 +37,9 @@ async function build(packageName: string) {
 
 	const docs = await buildTypedoc(packagePath);
 
+	// The types of an earlier package stay known, as this one can use them (web uses core)
+	startPackage();
+
 	const options: TypeStringOptions = { hasFailure: false };
 	const modules = await prepareModules(docs.children ?? [], options);
 	if (options.hasFailure) throw new Error('Some types failed to parse correctly');
@@ -48,7 +51,7 @@ async function build(packageName: string) {
 	const versionDataPath = join(dataPath, packageName, majorVersion);
 	await mkdir(versionDataPath, { recursive: true });
 
-	for (const [name, data] of Object.entries(splitData(modules, getCustomTypes()))) {
+	for (const [name, data] of Object.entries(splitData(modules, getCustomTypes(modules)))) {
 		await writeFile(join(versionDataPath, name + '.json'), JSON.stringify(data, null, 2));
 		logSuccess(`${color.blue(`${packageName}/${majorVersion}/${name}`)}.json written`);
 	}
@@ -61,4 +64,8 @@ async function run() {
 	await build('web');
 }
 
-run().catch(console.error);
+run().catch((error: unknown) => {
+	console.error(error);
+	// Stop the build, so the docs aren't built and deployed from outdated data
+	process.exitCode = 1;
+});

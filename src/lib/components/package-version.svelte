@@ -12,8 +12,10 @@
 				{#if v === version}
 					<div class="version selected">v. {v}</div>
 				{:else}
+					<!-- The layout stays on navigating to another version, so close the list explicitly -->
 					<a
 						href={resolve('/[package]/[version]', { package: packageName, version: v })}
+						onclick={(e) => e.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover()}
 						class="version">v. {v}</a
 					>
 				{/if}

@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Put package.json and bun.lock back as they were, also when a step fails
+restore() {
+  git checkout HEAD -- package.json bun.lock
+  bun install
+}
+trap restore EXIT
+
 SPECS=()
 for arg in "$@"; do
   if [[ ! "$arg" =~ ^(core|web)@.+$ ]]; then
@@ -21,6 +28,3 @@ fi
 bun x svelte-kit sync
 bun run build-data
 bun x vite build
-
-git checkout HEAD -- package.json bun.lock
-bun install

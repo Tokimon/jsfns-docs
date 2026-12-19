@@ -3,6 +3,9 @@ import { buildParamData, formatParam, type PropertyDoc, toPropertyDoc } from './
 import { highlightType } from './markdown.js';
 import { type TypeStringOptions, typeString } from './typeString.js';
 
+const escapeAttribute = (text: string) =>
+	text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+
 export type SignatureData = {
 	definition: string; // highlighted html
 	params: PropertyDoc[];
@@ -28,7 +31,7 @@ export function buildSignature(
 		/(class="hljs-attr")([^>]*>)([^<]*)(<)/g,
 		(_, _class, restOfTag, paramName, endTag) => {
 			const desc = params.find((p) => p.name === paramName)?.description ?? '';
-			const title = desc ? ` title="${desc}"` : '';
+			const title = desc ? ` title="${escapeAttribute(desc)}"` : '';
 
 			return _class + title + restOfTag + paramName + endTag;
 		},

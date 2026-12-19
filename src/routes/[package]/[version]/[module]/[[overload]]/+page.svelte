@@ -1,12 +1,12 @@
 <script lang="ts">
-	import CallSignature from "#lib/components/call-signature.svelte";
-	import CloseIcon from "#lib/components/icons/close-icon.svelte";
-	import ShortcutHint from "#lib/components/shortcut-hint.svelte";
-	import { afterNavigate, beforeNavigate } from "$app/navigation";
-	import { resolve } from "$app/paths";
-	import { toOverloadParam } from "#lib/utils/overload.js";
-	import type { PropertyDoc } from "#lib/doc-builder/type-parsing/buildProperty.js";
-	import type { PageProps } from "./$types.js";
+	import CallSignature from '#lib/components/call-signature.svelte';
+	import CloseIcon from '#lib/components/icons/close-icon.svelte';
+	import ShortcutHint from '#lib/components/shortcut-hint.svelte';
+	import { afterNavigate, beforeNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { toOverloadParam } from '#lib/utils/overload.js';
+	import type { PropertyDoc } from '#lib/doc-builder/type-parsing/buildProperty.js';
+	import type { PageProps } from './$types.js';
 
 	const { data, params }: PageProps = $props();
 
@@ -32,7 +32,7 @@
 	afterNavigate(({ from, to }) => {
 		// From the top for another module, at the same place for another overload
 		const top = from?.params?.module === to?.params?.module ? scrollTop : 0;
-		dialog?.scrollTo({ top, behavior: "instant" });
+		dialog?.scrollTo({ top, behavior: 'instant' });
 	});
 
 	/** Shift+Up/Down: the overload above or below, like Shift+Left/Right on a card of the list */
@@ -45,17 +45,16 @@
 	 */
 	function onWindowKeydown(e: KeyboardEvent) {
 		if (e.altKey || e.ctrlKey || e.metaKey) return;
-		if (document.querySelector(":popover-open")) return;
+		if (document.querySelector(':popover-open')) return;
 
-		if (e.key === "Escape" && !e.shiftKey) {
+		if (e.key === 'Escape' && !e.shiftKey) {
 			e.preventDefault();
 			closeLink?.click();
 			return;
 		}
 
 		const step = overloadSteps[e.key];
-		const link =
-			step && e.shiftKey ? overloadLinks[data.overloadIndex + step] : undefined;
+		const link = step && e.shiftKey ? overloadLinks[data.overloadIndex + step] : undefined;
 
 		// Also at the first or last one, so it doesn't select text instead
 		if (step && e.shiftKey && functions.length > 1) e.preventDefault();
@@ -76,7 +75,7 @@
 
 {#snippet properties(list: PropertyDoc[])}
 	{#each list as { name, optional, type, description } (name)}
-		<dt>{name}{optional ? "?" : ""}</dt>
+		<dt>{name}{optional ? '?' : ''}</dt>
 		<dd>
 			<code>{@html type}</code>
 			{description}
@@ -101,14 +100,14 @@
 		<h2 id="module-title">{data.module.name}</h2>
 
 		{#if functions.length > 1}
-			<ShortcutHint keys={["⇧ + ↑ / ↓"]} />
+			<ShortcutHint keys={['⇧ + ↑ / ↓']} />
 		{/if}
 
 		<!-- "Closing" is navigating back to the module list -->
 		<a
 			bind:this={closeLink}
 			class="close"
-			href={resolve("/[package]/[version]", params)}
+			href={resolve('/[package]/[version]', params)}
 			data-sveltekit-reset="false"
 			aria-label="Back to all modules"
 		>
@@ -121,11 +120,11 @@
 			{#if functions.length > 1}
 				<a
 					bind:this={overloadLinks[index]}
-					href={resolve("/[package]/[version]/[module]/[[overload]]", {
+					href={resolve('/[package]/[version]/[module]/[[overload]]', {
 						...params,
 						overload: toOverloadParam(index),
 					})}
-					aria-current={index === data.overloadIndex ? "true" : undefined}
+					aria-current={index === data.overloadIndex ? 'true' : undefined}
 					data-sveltekit-replacestate
 					data-sveltekit-reset="false"
 				>
@@ -150,7 +149,7 @@
 				<aside>{@html remark}</aside>
 			{/each}
 
-			<h3>{active.params.length ? "Parameters" : "Returns"}</h3>
+			<h3>{active.params.length ? 'Parameters' : 'Returns'}</h3>
 			<dl>
 				{@render properties(active.params)}
 
@@ -161,7 +160,7 @@
 			{#if types.length}
 				<h3>Types</h3>
 				{#each types as type (type.name)}
-					<h4>{@html type.title}</h4>
+					<h4 id="type-{type.name}">{@html type.title}</h4>
 					{#if type.code}
 						<code class="properties">{@html type.code}</code>
 					{:else}
@@ -292,7 +291,7 @@
 
 			/* The whole band is clickable */
 			&:not([aria-current])::after {
-				content: "";
+				content: '';
 				position: absolute;
 				inset: 0;
 			}
@@ -306,8 +305,7 @@
 			font-size: 0.8em;
 			color: var(--light-gray);
 			/* Comes back when the band is almost closed, or the still large name would wrap */
-			transition: font-size calc(var(--duration) / 2) calc(var(--duration) / 2)
-				ease-out;
+			transition: font-size calc(var(--duration) / 2) calc(var(--duration) / 2) ease-out;
 		}
 
 		/* The full signature, only shown for the open overload */
@@ -443,7 +441,7 @@
 		border-inline-start: 3px solid var(--highlight);
 
 		&::before {
-			content: "Note";
+			content: 'Note';
 			font-size: 0.8em;
 			text-transform: uppercase;
 			color: var(--highlight-contrast);

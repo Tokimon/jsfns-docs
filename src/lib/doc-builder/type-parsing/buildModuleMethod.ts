@@ -1,7 +1,7 @@
 import type { JSONOutput } from 'typedoc';
 import { buildSignature, type SignatureData } from './buildSignature.js';
-import { buildSummary } from './buildSummary.js';
-import { resolveCustomTypes } from './findCustomTypes.js';
+import { buildSummary, type LinkTarget } from './buildSummary.js';
+import { isCustomType, resolveCustomTypes } from './findCustomTypes.js';
 import { firstBlock, markdown } from './markdown.js';
 import { type TypeStringOptions, withOptions } from './typeString.js';
 
@@ -20,7 +20,18 @@ export async function buildModuleMethod(
 	options: TypeStringOptions,
 ): Promise<ModuleMethodSignature> {
 	const { name, comment } = method;
-	const commentText = buildSummary(comment?.summary);
+
+	const references = new Set<string>();
+	const signature = withOptions(options, { references }, (opts) =>
+		buildSignature(name, method, opts),
+	);
+	const types = resolveCustomTypes(references);
+
+	// A type isn't a module: link to where the page shows it, or not at all if it isn't shown
+	const linkTo: LinkTarget = (target) =>
+		isCustomType(target) ? (types.includes(target) ? `#type-${target}` : undefined) : `./${target}`;
+
+	const commentText = buildSummary(comment?.summary, linkTo);
 
 	const examples: Promise<string>[] = [];
 	const remarks: Promise<string>[] = [];
@@ -28,7 +39,7 @@ export async function buildModuleMethod(
 	let summaryText = commentText;
 
 	for (const { tag, content } of comment?.blockTags || []) {
-		const tagText = buildSummary(content);
+		const tagText = buildSummary(content, linkTo);
 
 		if (tag.startsWith('@example')) {
 			examples.push(markdown(tagText));
@@ -43,11 +54,6 @@ export async function buildModuleMethod(
 		}
 	}
 
-	const references = new Set<string>();
-	const signature = withOptions(options, { references }, (opts) =>
-		buildSignature(name, method, opts),
-	);
-
 	return {
 		name,
 		...signature,
@@ -56,6 +62,6 @@ export async function buildModuleMethod(
 		examples: await Promise.all(examples),
 		remarks: await Promise.all(remarks),
 		returns: (await Promise.all(returns)).join('\n'),
-		types: resolveCustomTypes(references),
+		types,
 	};
 }

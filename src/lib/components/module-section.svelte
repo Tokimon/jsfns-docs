@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { resolve } from "$app/paths";
-	import type { ModuleListEntry } from "#lib/doc-builder/building/splitData.js";
-	import { toOverloadParam } from "#lib/utils/overload.js";
-	import CallSignature from "./call-signature.svelte";
-	import ShortcutHint from "./shortcut-hint.svelte";
-	import ArrowLeft from "./icons/arrow-left.svelte";
+	import { resolve } from '$app/paths';
+	import type { ModuleListEntry } from '#lib/doc-builder/building/splitData.js';
+	import { toOverloadParam } from '#lib/utils/overload.js';
+	import CallSignature from './call-signature.svelte';
+	import ShortcutHint from './shortcut-hint.svelte';
+	import ArrowLeft from './icons/arrow-left.svelte';
 
 	type Props = {
 		module: ModuleListEntry;
@@ -14,27 +14,28 @@
 	const { module, packageName, version }: Props = $props();
 
 	let funcIndex = $state(0);
-	const func = $derived(module.functions[funcIndex]);
-	const maxIndex = module.functions.length - 1;
+	// Derived, as the card is reused for the module of another version, with other overloads
+	const maxIndex = $derived(module.functions.length - 1);
+	const index = $derived(Math.max(Math.min(funcIndex, maxIndex), 0));
+	const func = $derived(module.functions[index]);
 
 	function goPrev() {
-		funcIndex = Math.max(funcIndex - 1, 0);
+		funcIndex = Math.max(index - 1, 0);
 	}
 
 	function goNext() {
-		funcIndex = Math.min(funcIndex + 1, maxIndex);
+		funcIndex = Math.min(index + 1, maxIndex);
 	}
 
 	// Shift+Left/Right switches overloads while the card has focus.
 	// Plain arrows are left to bubble up to the grid navigation.
 	function onLinkKeydown(e: KeyboardEvent) {
-		if (!e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || maxIndex < 1)
-			return;
+		if (!e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || maxIndex < 1) return;
 
-		if (e.key === "ArrowLeft") {
+		if (e.key === 'ArrowLeft') {
 			e.preventDefault();
 			goPrev();
-		} else if (e.key === "ArrowRight") {
+		} else if (e.key === 'ArrowRight') {
 			e.preventDefault();
 			goNext();
 		}
@@ -44,11 +45,11 @@
 <div class="module" data-module={module.name}>
 	<a
 		class="module-link"
-		href={resolve("/[package]/[version]/[module]/[[overload]]", {
+		href={resolve('/[package]/[version]/[module]/[[overload]]', {
 			package: packageName,
 			version,
 			module: module.name,
-			overload: toOverloadParam(funcIndex),
+			overload: toOverloadParam(index),
 		})}
 		id={module.name}
 		data-sveltekit-reset="false"
@@ -67,7 +68,7 @@
 				<div class="overloads">
 					<button
 						type="button"
-						disabled={funcIndex <= 0}
+						disabled={index <= 0}
 						class="prev-item-button"
 						aria-label="Previous overload"
 						onclick={goPrev}
@@ -76,12 +77,12 @@
 					</button>
 
 					<span class="count" aria-live="polite">
-						{funcIndex + 1}/{maxIndex + 1}
+						{index + 1}/{maxIndex + 1}
 					</span>
 
 					<button
 						type="button"
-						disabled={funcIndex >= maxIndex}
+						disabled={index >= maxIndex}
 						class="next-item-button"
 						aria-label="Next overload"
 						onclick={goNext}
@@ -89,7 +90,7 @@
 						<ArrowLeft />
 					</button>
 
-					<ShortcutHint keys={["⇧ + ← / →"]} />
+					<ShortcutHint keys={['⇧ + ← / →']} />
 				</div>
 			{/if}
 		</div>
@@ -141,7 +142,7 @@
 			display: block;
 
 			&::after {
-				content: "";
+				content: '';
 				position: absolute;
 				inset: 0;
 			}

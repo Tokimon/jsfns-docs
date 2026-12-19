@@ -8,6 +8,7 @@ export type ParamData = {
 	name: string;
 	type: string;
 	optional: boolean;
+	rest?: boolean;
 	defaultValue?: string;
 	description?: string;
 };
@@ -39,6 +40,7 @@ export function buildParamData(prop: PropertyLikeProp, options: TypeStringOption
 		name,
 		type: type ? typeString(type, options) : 'unknown',
 		optional: !!flags.isOptional,
+		...(flags.isRest ? { rest: true } : {}),
 		...(defaultValue ? { defaultValue } : {}),
 		...(description ? { description } : {}),
 	};
@@ -65,10 +67,11 @@ export const toPropertyDoc = (data: ParamData): PropertyDoc => ({
 });
 
 export function formatParam(data: ParamData) {
-	const { name, optional } = data;
+	const { name, optional, rest } = data;
 	const type = withDefault(data);
 
-	return name === '__namedParameters' ? type : `${name}${optional ? '?' : ''}: ${type}`;
+	if (name === '__namedParameters') return type;
+	return `${rest ? '...' : ''}${name}${optional ? '?' : ''}: ${type}`;
 }
 
 export const buildPropertyLike = (prop: PropertyLikeProp, options: TypeStringOptions) =>

@@ -15,9 +15,16 @@
 
 	const modulePageOpen = $derived(page.params.module !== undefined);
 
+	// Since @jsfns/core 4, `fuzzySearch` only matches at the start of the input, so try it from
+	// each word of the name as well: "case" finds camelCase, "hex" finds RGBToHex
+	const wordStarts = (name: string) =>
+		name.split(/(?=[A-Z])/).map((_, index, words) => words.slice(index).join(''));
+
 	let search = $state('');
 	const modules = $derived(
-		search ? data.modules.filter((m) => fuzzySearch(m.name, search)) : data.modules,
+		search
+			? data.modules.filter((m) => wordStarts(m.name).some((part) => fuzzySearch(part, search)))
+			: data.modules,
 	);
 
 	let modulesEl: HTMLUListElement | undefined = $state();

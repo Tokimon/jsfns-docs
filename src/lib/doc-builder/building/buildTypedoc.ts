@@ -34,7 +34,11 @@ export async function buildTypedoc(packagePath: string): Promise<JSONOutput.Proj
 
 		const project = await app.convert();
 
-		if (!project) throw app.logger.errorCount;
+		if (!project) {
+			throw new Error(
+				`TypeDoc failed to convert ${packagePath} (${app.logger.errorCount} errors, ${app.logger.warningCount} warnings)`,
+			);
+		}
 
 		return app.serializer.projectToObject(project, packagePath as NormalizedPath);
 	} finally {

@@ -56,7 +56,13 @@ export const typeString: TypeStringFunction = (type, options) => {
 			case 'templateLiteral':
 				return buildTemplateLiteral(type, options);
 			case 'query':
-				return typeString(type.queryType, options);
+				return `typeof ${typeString(type.queryType, options)}`;
+			case 'optional':
+				return `${typeString(type.elementType, options)}?`;
+			case 'rest':
+				return `...${typeString(type.elementType, options)}`;
+			case 'unknown':
+				return type.name;
 			case 'tuple':
 				return buildTuple(type, options);
 			case 'intersection':
