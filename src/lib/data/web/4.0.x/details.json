@@ -263,11 +263,11 @@
       "functions": [
         {
           "name": "contentBoxSize",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">contentBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">Size</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">contentBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">Size</span></code>",
           "params": [
             {
               "name": "element",
-              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -291,11 +291,11 @@
       "functions": [
         {
           "name": "contentSize",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">contentSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">Size</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">contentSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">Size</span></code>",
           "params": [
             {
               "name": "element",
-              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -896,11 +896,11 @@
       "functions": [
         {
           "name": "getCurrentDocument",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getCurrentDocument</span>(<span class=\"hljs-attr\" title=\"The node to determine the document from\">node</span>: <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-literal\">null</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getCurrentDocument</span>(<span class=\"hljs-attr\" title=\"The node to determine the document from\">node</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-literal\">null</span></code>",
           "params": [
             {
               "name": "node",
-              "type": "<span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>",
+              "type": "<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span>",
               "optional": false,
               "description": "The node to determine the document from"
             }
@@ -923,11 +923,11 @@
       "functions": [
         {
           "name": "getCurrentWindow",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getCurrentWindow</span>(<span class=\"hljs-attr\" title=\"The node to determine the window from\">node</span>: <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getCurrentWindow</span>(<span class=\"hljs-attr\" title=\"The node to determine the window from\">node</span>: <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span>): <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span></code>",
           "params": [
             {
               "name": "node",
-              "type": "<span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-literal\">null</span>",
+              "type": "<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">Node</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-literal\">null</span>",
               "optional": false,
               "description": "The node to determine the window from"
             }
@@ -1089,11 +1089,11 @@
       "functions": [
         {
           "name": "innerSize",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">innerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">Size</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">innerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">Size</span></code>",
           "params": [
             {
               "name": "element",
-              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -1686,11 +1686,11 @@
       "functions": [
         {
           "name": "marginBoxSize",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">marginBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">Size</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">marginBoxSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">Size</span></code>",
           "params": [
             {
               "name": "element",
-              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -1966,11 +1966,11 @@
       "functions": [
         {
           "name": "outerSize",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">outerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">Size</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">outerSize</span>(<span class=\"hljs-attr\" title=\"The DOM element (or window) to find the size of\">element</span>: <span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">Size</span></code>",
           "params": [
             {
               "name": "element",
-              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">HTMLElement</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": false,
               "description": "The DOM element (or window) to find the size of"
             }
@@ -2328,11 +2328,11 @@
       "functions": [
         {
           "name": "scrollInfo",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">scrollInfo</span>(<span class=\"hljs-attr\" title=\"The element to find the scrolling position from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">ScrollInfo</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">scrollInfo</span>(<span class=\"hljs-attr\" title=\"The element to find the scrolling position from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">ScrollInfo</span></code>",
           "params": [
             {
               "name": "elm",
-              "type": "<span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": true,
               "description": "The element to find the scrolling position from"
             }
@@ -2614,11 +2614,11 @@
       "functions": [
         {
           "name": "viewport",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">viewport</span>(<span class=\"hljs-attr\" title=\"Element to find the viewport element from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>): <span class=\"hljs-title class_\">HTMLElement</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">viewport</span>(<span class=\"hljs-attr\" title=\"Element to find the viewport element from\">elm</span>?: <span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>): <span class=\"hljs-title class_\">HTMLElement</span></code>",
           "params": [
             {
               "name": "elm",
-              "type": "<span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">GeneralWindow</span> | <span class=\"hljs-title class_\">Document</span>",
+              "type": "<span class=\"hljs-title class_\">Element</span> | <span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">GeneralWindow</span>",
               "optional": true,
               "description": "Element to find the viewport element from"
             }

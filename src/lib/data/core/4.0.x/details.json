@@ -366,7 +366,7 @@
       "functions": [
         {
           "name": "getProperty",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getProperty</span>&lt;<span class=\"hljs-variable\">T</span>&gt;(<span class=\"hljs-attr\" title=\"The object or array to read from\">input</span>: <span class=\"hljs-title class_\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[], <span class=\"hljs-attr\" title=\"A dot-separated string (`'a.b.0'`) or an array of keys (`['a', 'b', '0']`).\n              Empty segments are ignored, so `'a..b'` equals `'a.b'`.\">path</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">FailedPathResolution</span> | <span class=\"hljs-title class_\">SuccessfulPathResolution</span>&lt;<span class=\"hljs-variable\">T</span>&gt;</code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">getProperty</span>&lt;<span class=\"hljs-variable\">T</span>&gt;(<span class=\"hljs-attr\" title=\"The object or array to read from\">input</span>: <span class=\"hljs-title class_\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[], <span class=\"hljs-attr\" title=\"A dot-separated string (`'a.b.0'`) or an array of keys (`['a', 'b', '0']`).\n              Empty segments are ignored, so `'a..b'` equals `'a.b'`.\">path</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]): <span class=\"hljs-title class_\">SuccessfulPathResolution</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-title class_\">FailedPathResolution</span></code>",
           "params": [
             {
               "name": "input",
@@ -381,7 +381,7 @@
               "description": "A dot-separated string (`'a.b.0'`) or an array of keys (`['a', 'b', '0']`).\n              Empty segments are ignored, so `'a..b'` equals `'a.b'`."
             }
           ],
-          "returnType": "<span class=\"hljs-title class_\">FailedPathResolution</span> | <span class=\"hljs-title class_\">SuccessfulPathResolution</span>&lt;<span class=\"hljs-variable\">T</span>&gt;",
+          "returnType": "<span class=\"hljs-title class_\">SuccessfulPathResolution</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-title class_\">FailedPathResolution</span>",
           "comment": "<p>Read a value from an object or array by following a path of keys.</p>\n<p>Returns <code>{ success, value }</code>: use <code>success</code> to tell a missing path from a stored <code>null</code><br>or <code>undefined</code>.</p>\n",
           "examples": [
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">getProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">2</span> } }, <span class=\"hljs-string\">&#x27;a.b&#x27;</span>); <span class=\"hljs-comment\">// --&gt; { success: true, value: 2 }</span>\n<span class=\"hljs-title function_\">getProperty</span>({ <span class=\"hljs-attr\">a</span>: [{ <span class=\"hljs-attr\">b</span>: <span class=\"hljs-string\">&#x27;hi&#x27;</span> }] }, <span class=\"hljs-string\">&#x27;a.0.b&#x27;</span>); <span class=\"hljs-comment\">// --&gt; { success: true, value: &#x27;hi&#x27; }</span>\n<span class=\"hljs-title function_\">getProperty</span>({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">2</span> } }, [<span class=\"hljs-string\">&#x27;a&#x27;</span>, <span class=\"hljs-string\">&#x27;b&#x27;</span>]); <span class=\"hljs-comment\">// --&gt; { success: true, value: 2 }</span>\n<span class=\"hljs-title function_\">getProperty</span>({ <span class=\"hljs-attr\">a</span>: <span class=\"hljs-literal\">null</span> }, <span class=\"hljs-string\">&#x27;a&#x27;</span>); <span class=\"hljs-comment\">// --&gt; { success: true, value: null }</span>\n<span class=\"hljs-title function_\">getProperty</span>({}, <span class=\"hljs-string\">&#x27;a&#x27;</span>); <span class=\"hljs-comment\">// --&gt; { success: false, value: null }</span>\ngetProperty&lt;<span class=\"hljs-built_in\">number</span>&gt;({ <span class=\"hljs-attr\">a</span>: { <span class=\"hljs-attr\">b</span>: <span class=\"hljs-number\">2</span> } }, <span class=\"hljs-string\">&#x27;a.b&#x27;</span>); <span class=\"hljs-comment\">// --&gt; value is `number | null`, `number` once `success` is checked</span>\n</code></pre>"
@@ -392,8 +392,8 @@
           "returns": "<p>Whether the path was followed to its end, and the found value (<code>null</code> if it wasn&#39;t)</p>\n",
           "types": [
             "Dictionary",
-            "FailedPathResolution",
-            "SuccessfulPathResolution"
+            "SuccessfulPathResolution",
+            "FailedPathResolution"
           ]
         }
       ]
