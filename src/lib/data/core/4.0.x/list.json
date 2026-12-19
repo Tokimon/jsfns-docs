@@ -1,0 +1,777 @@
+{
+  "modules": [
+    {
+      "name": "camelCase",
+      "functions": [
+        {
+          "name": "camelCase",
+          "params": [
+            "input",
+            "settings"
+          ],
+          "summary": "<p>Convert a string to camelCase.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "capitalize",
+      "functions": [
+        {
+          "name": "capitalize",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Capitalize each word in a phrase.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "chunkString",
+      "functions": [
+        {
+          "name": "chunkString",
+          "params": [
+            "str",
+            "options"
+          ],
+          "summary": "<p>Split a string into smaller chunks of a given size.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "clamp",
+      "functions": [
+        {
+          "name": "clamp",
+          "params": [
+            "min",
+            "value",
+            "max"
+          ],
+          "summary": "<p>Clamp a number between a minimum and a maximum.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "debounce",
+      "functions": [
+        {
+          "name": "debounce",
+          "params": [
+            "callback",
+            "ms"
+          ],
+          "summary": "<p>Debounce a function so it only runs after calls stop for <code>ms</code> milliseconds.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "deleteProperty",
+      "functions": [
+        {
+          "name": "deleteProperty",
+          "params": [
+            "input",
+            "path",
+            "options"
+          ],
+          "summary": "<p>Remove a property from an object or array by path.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "formatCurrency",
+      "functions": [
+        {
+          "name": "formatCurrency",
+          "params": [
+            "thousandTemplate"
+          ],
+          "summary": "<p>Create a function that formats numbers as currency.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "formatNumber",
+      "functions": [
+        {
+          "name": "formatNumber",
+          "params": [
+            "num",
+            "settings"
+          ],
+          "summary": "<p>Format a number with custom thousand/decimal separators.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "fuzzySearch",
+      "functions": [
+        {
+          "name": "fuzzySearch",
+          "params": [
+            "input",
+            "searchWord",
+            "options"
+          ],
+          "summary": "<p>Check whether a search word&#39;s characters can be fuzzily matched in an input.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "getByPointer",
+      "functions": [
+        {
+          "name": "getByPointer",
+          "params": [
+            "input",
+            "pointer"
+          ],
+          "summary": "<p>Read a value from an object or array using a JSON Pointer</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "getObjectName",
+      "functions": [
+        {
+          "name": "getObjectName",
+          "params": [
+            "obj"
+          ],
+          "summary": "<p>Get the internal type name of a value.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "getProperty",
+      "functions": [
+        {
+          "name": "getProperty",
+          "params": [
+            "input",
+            "path"
+          ],
+          "summary": "<p>Read a value from an object or array by path.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "hash",
+      "functions": [
+        {
+          "name": "hash",
+          "params": [
+            "parts"
+          ],
+          "summary": "<p>Generate a DJB2 hash string from a string.</p>\n"
+        },
+        {
+          "name": "hashCode",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Generate a numeric DJB2 hash code from a string.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "hexToNumber",
+      "functions": [
+        {
+          "name": "hexToNumber",
+          "params": [
+            "hex"
+          ],
+          "summary": "<p>Convert a hexadecimal string to a number.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "hexToRGB",
+      "functions": [
+        {
+          "name": "hexToRGB",
+          "params": [
+            "hex"
+          ],
+          "summary": "<p>Convert a hexadecimal color to an RGB(A) array.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isBoolean",
+      "functions": [
+        {
+          "name": "isBoolean",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a boolean.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isEmpty",
+      "functions": [
+        {
+          "name": "isEmpty",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is considered empty.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isFunction",
+      "functions": [
+        {
+          "name": "isFunction",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a function.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isGenerator",
+      "functions": [
+        {
+          "name": "isGenerator",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a Generator function.</p>\n"
+        },
+        {
+          "name": "isGeneratorLike",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a Generator-like object.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isMap",
+      "functions": [
+        {
+          "name": "isMap",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a Map.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isNumber",
+      "functions": [
+        {
+          "name": "isNumber",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a finite number.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isNumeric",
+      "functions": [
+        {
+          "name": "isNumeric",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is numeric.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isObject",
+      "functions": [
+        {
+          "name": "isObject",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is an object, excluding arrays and null.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isObjectLike",
+      "functions": [
+        {
+          "name": "isObjectLike",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is an object (including arrays) and not null.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isOwnKey",
+      "functions": [
+        {
+          "name": "isOwnKey",
+          "params": [
+            "object",
+            "key"
+          ],
+          "summary": "<p>Check whether a key is an own property of an object.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isPlainObject",
+      "functions": [
+        {
+          "name": "isPlainObject",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a plain object, as opposed to a class instance, array, or built-in like <code>Date</code>/<code>Map</code>.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isPrimitiveValue",
+      "functions": [
+        {
+          "name": "isPrimitiveValue",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Is the given argument a primitive value</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isSet",
+      "functions": [
+        {
+          "name": "isSet",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a Set.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "isString",
+      "functions": [
+        {
+          "name": "isString",
+          "params": [
+            "x"
+          ],
+          "summary": "<p>Check whether a value is a string.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "kebabCase",
+      "functions": [
+        {
+          "name": "kebabCase",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Convert a string to kebab-case.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "leadingZero",
+      "functions": [
+        {
+          "name": "leadingZero",
+          "params": [
+            "num",
+            "len"
+          ],
+          "summary": "<p>Pad a number with leading zeroes to a minimum length.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "limitDecimals",
+      "functions": [
+        {
+          "name": "limitDecimals",
+          "params": [
+            "num",
+            "decimalCount"
+          ],
+          "summary": "<p>Limit or pad a number&#39;s decimals to a specified length.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "microEvents",
+      "functions": [
+        {
+          "name": "microEvents",
+          "params": [],
+          "summary": "<p>A simple, environment-agnostic, typed event bus.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "minDecimals",
+      "functions": [
+        {
+          "name": "minDecimals",
+          "params": [
+            "num",
+            "decimals"
+          ],
+          "summary": "<p>Pad a number&#39;s decimals to a minimum length without truncating existing ones.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "numberToHex",
+      "functions": [
+        {
+          "name": "numberToHex",
+          "params": [
+            "num"
+          ],
+          "summary": "<p>Convert a number to its hexadecimal string representation.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "pascalCase",
+      "functions": [
+        {
+          "name": "pascalCase",
+          "params": [
+            "input",
+            "settings"
+          ],
+          "summary": "<p>Convert a string to PascalCase.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "phrasify",
+      "functions": [
+        {
+          "name": "phrasify",
+          "params": [
+            "input"
+          ],
+          "summary": "<p>Convert a string into a space-separated phrase.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "popAtIndex",
+      "functions": [
+        {
+          "name": "popAtIndex",
+          "params": [
+            "list",
+            "index"
+          ],
+          "summary": "<p>Remove and return an entry from an array at a given index, mutating the array.</p>\n"
+        },
+        {
+          "name": "popAtIndexPure",
+          "params": [
+            "list",
+            "index"
+          ],
+          "summary": "<p>Remove and return an entry from an array at a given index, without mutating the array.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "popItem",
+      "functions": [
+        {
+          "name": "popItem",
+          "params": [
+            "list",
+            "find"
+          ],
+          "summary": "<p>Find, remove, and return an entry from an array, mutating the array.</p>\n"
+        },
+        {
+          "name": "popItemPure",
+          "params": [
+            "list",
+            "find"
+          ],
+          "summary": "<p>Find, remove, and return an entry from an array, without mutating the array.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "promisefy",
+      "functions": [
+        {
+          "name": "promisefy",
+          "params": [
+            "fn"
+          ],
+          "summary": "<p>Convert a callback-based function into one that returns a Promise.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "randomCryptoId",
+      "functions": [
+        {
+          "name": "randomCryptoId",
+          "params": [
+            "length"
+          ],
+          "summary": "<p>Generate a cryptographically secure random id of a given length.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "randomHexColor",
+      "functions": [
+        {
+          "name": "randomHexColor",
+          "params": [],
+          "summary": "<p>Generate a random hex color.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "randomId",
+      "functions": [
+        {
+          "name": "randomId",
+          "params": [
+            "length"
+          ],
+          "summary": "<p>Generate a random id of a given length.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "randomInt",
+      "functions": [
+        {
+          "name": "randomInt",
+          "params": [
+            "min",
+            "max"
+          ],
+          "summary": "<p>Generate a random integer within a given range.</p>\n"
+        },
+        {
+          "name": "randomInt",
+          "params": [
+            "max"
+          ],
+          "summary": "<p>Generate a random integer up to a given maximum.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "randomRGBColor",
+      "functions": [
+        {
+          "name": "randomRGBColor",
+          "params": [],
+          "summary": "<p>Generate a random RGB color.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "RGBToHex",
+      "functions": [
+        {
+          "name": "RGBToHex",
+          "params": [
+            "rgb"
+          ],
+          "summary": "<p>Convert an RGB(A) color array to a hex string.</p>\n"
+        },
+        {
+          "name": "RGBToHex",
+          "params": [
+            "r",
+            "g",
+            "b",
+            "a"
+          ],
+          "summary": "<p>Convert RGB(A) color arguments to a hex string.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "roundDecimals",
+      "functions": [
+        {
+          "name": "roundDecimals",
+          "params": [
+            "num",
+            "decimalCount"
+          ],
+          "summary": "<p>Round a number to at most a given number of decimals.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "safeDateChange",
+      "functions": [
+        {
+          "name": "safeDateChange",
+          "params": [
+            "from",
+            "to"
+          ],
+          "summary": "<p>Correct a date that rolled into the wrong month during a month change.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "safeToFixed",
+      "functions": [
+        {
+          "name": "safeToFixed",
+          "params": [
+            "num",
+            "decimals"
+          ],
+          "summary": "<p>Format a number to a fixed number of decimals without throwing.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "snakeCase",
+      "functions": [
+        {
+          "name": "snakeCase",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Convert a string to snake_case.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "throttle",
+      "functions": [
+        {
+          "name": "throttle",
+          "params": [
+            "callback",
+            "ms"
+          ],
+          "summary": "<p>Throttle a callback so it can only run once per interval.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "toCapitalizedPhrase",
+      "functions": [
+        {
+          "name": "toCapitalizedPhrase",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Transform a string into a phrase of capitalized words</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "toSafeFractionDigits",
+      "functions": [
+        {
+          "name": "toSafeFractionDigits",
+          "params": [
+            "decimals"
+          ],
+          "summary": "<p>Clamp a fraction-digit count to the 0-100 range.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "toStrippedText",
+      "functions": [
+        {
+          "name": "toStrippedText",
+          "params": [
+            "text"
+          ],
+          "summary": "<p>Strip text down to a plain form with normalized characters</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "toWords",
+      "functions": [
+        {
+          "name": "toWords",
+          "params": [
+            "str"
+          ],
+          "summary": "<p>Split a string into its component words.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "truncate",
+      "functions": [
+        {
+          "name": "truncate",
+          "params": [
+            "str",
+            "settings"
+          ],
+          "summary": "<p>Truncate a string to a maximum length.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "uniqueArray",
+      "functions": [
+        {
+          "name": "uniqueArray",
+          "params": [
+            "arr"
+          ],
+          "summary": "<p>Remove duplicate values from an array.</p>\n"
+        }
+      ]
+    },
+    {
+      "name": "validateProperty",
+      "functions": [
+        {
+          "name": "validateProperty",
+          "params": [
+            "input",
+            "pointer",
+            "validator"
+          ],
+          "summary": "<p>Finds and validates the value at the end of the given property path, to be of a certain type</p>\n"
+        },
+        {
+          "name": "validateProperty",
+          "params": [
+            "input",
+            "pointer",
+            "validator"
+          ],
+          "summary": "<p>Finds and validates the value at the end of the given property path</p>\n"
+        }
+      ]
+    }
+  ]
+}

@@ -315,7 +315,7 @@
       "functions": [
         {
           "name": "isFunction",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-attr\">x</span>: <span class=\"hljs-built_in\">unknown</span>): <span class=\"hljs-built_in\">boolean</span> (x <span class=\"hljs-title function_\">is</span> (<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span>)</code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-attr\">x</span>: <span class=\"hljs-built_in\">unknown</span>): <span class=\"hljs-built_in\">boolean</span> (x <span class=\"hljs-title function_\">is</span> (...<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span>)</code>",
           "params": [
             {
               "name": "x",
@@ -323,7 +323,7 @@
               "optional": false
             }
           ],
-          "returnType": "<span class=\"hljs-built_in\">boolean</span> (x <span class=\"hljs-title function_\">is</span> (<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span>)",
+          "returnType": "<span class=\"hljs-built_in\">boolean</span> (x <span class=\"hljs-title function_\">is</span> (...<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span>)",
           "comment": "<p>Is the given argument a Function</p>\n",
           "examples": [
             "<pre><code class=\"hljs language-ts\"><span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-function\">() =&gt;</span> {}); <span class=\"hljs-comment\">// --&gt; true</span>\n<span class=\"hljs-title function_\">isFunction</span>(<span class=\"hljs-string\">&#x27;string&#x27;</span>); <span class=\"hljs-comment\">// --&gt; false</span>\n</code></pre>"
@@ -1218,34 +1218,22 @@
       ]
     },
     {
-      "name": "NodeLikeCallback",
-      "title": "<span class=\"hljs-title class_\">NodeLikeCallback</span>",
-      "properties": [],
-      "code": "(<span class=\"hljs-attr\">err</span>?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-title class_\">Error</span> | <span class=\"hljs-literal\">null</span>, <span class=\"hljs-attr\">data</span>?: <span class=\"hljs-built_in\">unknown</span>) =&gt; <span class=\"hljs-built_in\">unknown</span>"
-    },
-    {
       "name": "PromisefiedFunction",
       "title": "<span class=\"hljs-title class_\">PromisefiedFunction</span>",
       "properties": [],
-      "code": "(<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-title class_\">Promise</span>&lt;<span class=\"hljs-built_in\">any</span>&gt;"
+      "code": "(...<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-title class_\">Promise</span>&lt;<span class=\"hljs-built_in\">any</span>&gt;"
     },
     {
       "name": "PromisefyCallback",
       "title": "<span class=\"hljs-title class_\">PromisefyCallback</span>",
       "properties": [],
-      "code": "(<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-built_in\">any</span>"
+      "code": "(...<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-built_in\">any</span>"
     },
     {
       "name": "RGBTuple",
       "title": "<span class=\"hljs-title class_\">RGBTuple</span>",
       "properties": [],
       "code": "[<span class=\"hljs-attr\">red</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">green</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">blue</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">alpha</span>?: <span class=\"hljs-built_in\">number</span>]"
-    },
-    {
-      "name": "SnakeCaseSettings",
-      "title": "<span class=\"hljs-title class_\">SnakeCaseSettings</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-title class_\">PhrasifySettings</span>"
     },
     {
       "name": "TruncateSettings",

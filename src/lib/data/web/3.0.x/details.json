@@ -157,7 +157,7 @@
       "functions": [
         {
           "name": "classNameString",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">classNameString</span>(<span class=\"hljs-attr\" title=\"a single class name or a record of class name: boolean\">args</span>: <span class=\"hljs-title class_\">ClassNamesInput</span>[]): <span class=\"hljs-built_in\">string</span></code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">classNameString</span>(...<span class=\"hljs-attr\" title=\"a single class name or a record of class name: boolean\">args</span>: <span class=\"hljs-title class_\">ClassNamesInput</span>[]): <span class=\"hljs-built_in\">string</span></code>",
           "params": [
             {
               "name": "args",
@@ -369,7 +369,8 @@
             "CSSStyleProperties",
             "CamelCaseCSSStyleDeclarationKeys",
             "KebabCaseCSSStyleDeclarationKeys",
-            "CSSStyleDeclarationKeys"
+            "CSSStyleDeclarationKeys",
+            "CamelToKebab"
           ]
         },
         {
@@ -2235,7 +2236,7 @@
       "functions": [
         {
           "name": "uniqueNodeList",
-          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">uniqueNodeList</span>&lt;<span class=\"hljs-variable\">T</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Element</span>&gt;(<span class=\"hljs-attr\">args</span>: (<span class=\"hljs-variable\">T</span> | <span class=\"hljs-variable\">T</span>[] | <span class=\"hljs-title class_\">NodeListOf</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-title class_\">HTMLCollectionOf</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-literal\">null</span>)[]): <span class=\"hljs-variable\">T</span>[]</code>",
+          "definition": "<code class=\"hljs\"><span class=\"hljs-title function_\">uniqueNodeList</span>&lt;<span class=\"hljs-variable\">T</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Element</span>&gt;(...<span class=\"hljs-attr\">args</span>: (<span class=\"hljs-variable\">T</span> | <span class=\"hljs-variable\">T</span>[] | <span class=\"hljs-title class_\">NodeListOf</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-title class_\">HTMLCollectionOf</span>&lt;<span class=\"hljs-variable\">T</span>&gt; | <span class=\"hljs-literal\">null</span>)[]): <span class=\"hljs-variable\">T</span>[]</code>",
           "params": [
             {
               "name": "args",
@@ -2372,208 +2373,10 @@
   ],
   "customTypes": [
     {
-      "name": "CamelCaseSettings",
-      "title": "<span class=\"hljs-title class_\">CamelCaseSettings</span>",
-      "properties": [
-        {
-          "name": "abbr",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Keep abbreviations uppercase (false == HTMLElement => HtmlElement | true == HTMLElement => HTMLElement)"
-        },
-        {
-          "name": "upper",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Convert to UpperCase CamelCase (aka PascalCase)"
-        }
-      ]
-    },
-    {
-      "name": "ChunkStringOptions",
-      "title": "<span class=\"hljs-title class_\">ChunkStringOptions</span>",
-      "properties": [
-        {
-          "name": "reverse",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Chunk strings from the end to front (['ab', 'cde', 'fgh'] instead of ['abc', 'def', 'gh'])"
-        },
-        {
-          "name": "size",
-          "type": "<span class=\"hljs-built_in\">number</span>",
-          "optional": true,
-          "description": "The max size of each chunk"
-        }
-      ]
-    },
-    {
-      "name": "DebounceCallback",
-      "title": "<span class=\"hljs-title class_\">DebounceCallback</span>",
-      "properties": [],
-      "code": "(<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">void</span>"
-    },
-    {
-      "name": "DebouncedFunction",
-      "title": "<span class=\"hljs-title class_\">DebouncedFunction</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-variable\">T</span>",
-      "properties": [
-        {
-          "name": "cancelDebounce",
-          "type": "() =&gt; <span class=\"hljs-built_in\">void</span>",
-          "optional": false,
-          "description": "Method to cancel the current debounce"
-        }
-      ]
-    },
-    {
-      "name": "DeletePropertyOptions",
-      "title": "<span class=\"hljs-title class_\">DeletePropertyOptions</span>",
-      "properties": [
-        {
-          "name": "cleanup",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Remove any empty objects left in the path.\n*Note:* this will remove any empty objects in the path even if the given property was not finally found"
-        },
-        {
-          "name": "immutable",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Do not modify the given object directly, but return a modified copy"
-        },
-        {
-          "name": "safe",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Only remove property if it is empty"
-        }
-      ]
-    },
-    {
-      "name": "InputObject",
-      "title": "<span class=\"hljs-title class_\">InputObject</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-title class_\">Dictionary</span> | <span class=\"hljs-built_in\">unknown</span>[]"
-    },
-    {
-      "name": "CurrencyFormatter",
-      "title": "<span class=\"hljs-title class_\">CurrencyFormatter</span>",
-      "properties": [],
-      "code": "(<span class=\"hljs-attr\">num</span>: <span class=\"hljs-built_in\">number</span>) =&gt; <span class=\"hljs-built_in\">string</span>"
-    },
-    {
-      "name": "FormatNumberSettings",
-      "title": "<span class=\"hljs-title class_\">FormatNumberSettings</span>",
-      "properties": [
-        {
-          "name": "decimal",
-          "type": "<span class=\"hljs-built_in\">string</span>",
-          "optional": true,
-          "description": "The decimal separator character"
-        },
-        {
-          "name": "decimalCount",
-          "type": "<span class=\"hljs-built_in\">number</span> | <span class=\"hljs-built_in\">string</span>",
-          "optional": true,
-          "description": "How many decimals to show"
-        },
-        {
-          "name": "thousand",
-          "type": "<span class=\"hljs-built_in\">string</span>",
-          "optional": true,
-          "description": "The thousand separator character"
-        }
-      ]
-    },
-    {
-      "name": "FuzzySearchOptions",
-      "title": "<span class=\"hljs-title class_\">FuzzySearchOptions</span>",
-      "properties": [
-        {
-          "name": "caseSensitive",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": false,
-          "description": "Respect the case of the input, or not"
-        }
-      ]
-    },
-    {
-      "name": "SubscribeOptions",
-      "title": "<span class=\"hljs-title class_\">SubscribeOptions</span>",
-      "properties": [
-        {
-          "name": "once",
-          "type": "<span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Automatically unsubscribe after the handler runs once (respects `when`, if given)"
-        },
-        {
-          "name": "when",
-          "type": "(<span class=\"hljs-attr\">data</span>: <span class=\"hljs-title class_\">TEvents</span>[<span class=\"hljs-variable\">K</span>]) =&gt; <span class=\"hljs-built_in\">boolean</span>",
-          "optional": true,
-          "description": "Only invoke the handler when this returns true"
-        }
-      ]
-    },
-    {
-      "name": "PascalCaseSettings",
-      "title": "<span class=\"hljs-title class_\">PascalCaseSettings</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-title class_\">Omit</span>&lt;<span class=\"hljs-title class_\">CamelCaseSettings</span>, <span class=\"hljs-string\">&#x27;upper&#x27;</span>&gt;"
-    },
-    {
-      "name": "PromisefiedFunction",
-      "title": "<span class=\"hljs-title class_\">PromisefiedFunction</span>",
-      "properties": [],
-      "code": "(<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-title class_\">Promise</span>&lt;<span class=\"hljs-built_in\">any</span>&gt;"
-    },
-    {
-      "name": "PromisefyCallback",
-      "title": "<span class=\"hljs-title class_\">PromisefyCallback</span>",
-      "properties": [],
-      "code": "(<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">any</span>[]) =&gt; <span class=\"hljs-built_in\">any</span>"
-    },
-    {
-      "name": "RGBTuple",
-      "title": "<span class=\"hljs-title class_\">RGBTuple</span>",
-      "properties": [],
-      "code": "[<span class=\"hljs-attr\">red</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">green</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">blue</span>: <span class=\"hljs-built_in\">number</span>, <span class=\"hljs-attr\">alpha</span>?: <span class=\"hljs-built_in\">number</span>]"
-    },
-    {
-      "name": "TruncateSettings",
-      "title": "<span class=\"hljs-title class_\">TruncateSettings</span>",
-      "properties": [
-        {
-          "name": "end",
-          "type": "<span class=\"hljs-built_in\">string</span>",
-          "optional": true,
-          "description": "What ending to give the truncated string (default is \"...\")"
-        },
-        {
-          "name": "maxLength",
-          "type": "<span class=\"hljs-built_in\">number</span>",
-          "optional": true,
-          "description": "Max length of the given string"
-        }
-      ]
-    },
-    {
-      "name": "Dictionary",
-      "title": "<span class=\"hljs-title class_\">Dictionary</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-title class_\">Record</span>&lt;<span class=\"hljs-built_in\">string</span>, <span class=\"hljs-variable\">T</span>&gt;"
-    },
-    {
       "name": "Maybe",
       "title": "<span class=\"hljs-title class_\">Maybe</span>",
       "properties": [],
       "code": "<span class=\"hljs-variable\">T</span> | <span class=\"hljs-literal\">null</span> | <span class=\"hljs-literal\">undefined</span>"
-    },
-    {
-      "name": "NotFirst",
-      "title": "<span class=\"hljs-title class_\">NotFirst</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-variable\">T</span> <span class=\"hljs-keyword\">extends</span> [<span class=\"hljs-attr\">arg0</span>: <span class=\"hljs-variable\">T</span>[<span class=\"hljs-number\">0</span>], <span class=\"hljs-attr\">rest</span>: infer <span class=\"hljs-variable\">R</span>] ? <span class=\"hljs-attr\"><span class=\"hljs-variable\">R</span></span>: <span class=\"hljs-built_in\">never</span>"
     },
     {
       "name": "BoxModelMapping",
@@ -2645,7 +2448,7 @@
       "name": "CamelCaseCSSStyleDeclarationKeys",
       "title": "<span class=\"hljs-title class_\">CamelCaseCSSStyleDeclarationKeys</span>",
       "properties": [],
-      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> <span class=\"hljs-title class_\">CSSStyleDeclarationKeys</span>]?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> }"
+      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> <span class=\"hljs-title class_\">CSSStyleDeclarationKeys</span> <span class=\"hljs-keyword\">as</span> <span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> ? <span class=\"hljs-attr\"><span class=\"hljs-variable\">K</span></span>: <span class=\"hljs-built_in\">never</span>]?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> }"
     },
     {
       "name": "CamelToKebab",
@@ -2654,16 +2457,10 @@
       "code": "<span class=\"hljs-variable\">S</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-string\">`<span class=\"hljs-subst\">${infer <span class=\"hljs-variable\">T</span>}</span><span class=\"hljs-subst\">${infer <span class=\"hljs-variable\">U</span>}</span>`</span> ? <span class=\"hljs-variable\">U</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Uncapitalize</span>&lt;<span class=\"hljs-variable\">U</span>&gt; ? <span class=\"hljs-string\">`<span class=\"hljs-subst\">${Lowercase&lt;<span class=\"hljs-variable\">T</span>&gt;}</span><span class=\"hljs-subst\">${CamelToKebab&lt;<span class=\"hljs-variable\">U</span>&gt;}</span>`</span>: <span class=\"hljs-string\">`<span class=\"hljs-subst\">${Lowercase&lt;<span class=\"hljs-variable\">T</span>&gt;}</span>-<span class=\"hljs-subst\">${CamelToKebab&lt;<span class=\"hljs-variable\">U</span>&gt;}</span>`</span>: <span class=\"hljs-variable\">S</span>"
     },
     {
-      "name": "CSSProperty",
-      "title": "<span class=\"hljs-title class_\">CSSProperty</span>",
-      "properties": [],
-      "code": "keyof <span class=\"hljs-title class_\">CSSStyleProperties</span>"
-    },
-    {
       "name": "CSSStyleDeclarationKeys",
       "title": "<span class=\"hljs-title class_\">CSSStyleDeclarationKeys</span>",
       "properties": [],
-      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> keyof <span class=\"hljs-title class_\">CSSStyleDeclaration</span>]: <span class=\"hljs-title class_\">CSSStyleDeclaration</span>[<span class=\"hljs-variable\">K</span>] <span class=\"hljs-keyword\">extends</span> (<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span> ? <span class=\"hljs-attr\">never</span>: <span class=\"hljs-variable\">K</span> }[keyof <span class=\"hljs-title class_\">CSSStyleDeclaration</span>]"
+      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> keyof <span class=\"hljs-title class_\">CSSStyleDeclaration</span>]: <span class=\"hljs-title class_\">CSSStyleDeclaration</span>[<span class=\"hljs-variable\">K</span>] <span class=\"hljs-keyword\">extends</span> (...<span class=\"hljs-attr\">args</span>: <span class=\"hljs-built_in\">unknown</span>[]) =&gt; <span class=\"hljs-built_in\">unknown</span> ? <span class=\"hljs-attr\">never</span>: <span class=\"hljs-variable\">K</span> }[keyof <span class=\"hljs-title class_\">CSSStyleDeclaration</span>]"
     },
     {
       "name": "CSSStyleProperties",
@@ -2675,19 +2472,7 @@
       "name": "KebabCaseCSSStyleDeclarationKeys",
       "title": "<span class=\"hljs-title class_\">KebabCaseCSSStyleDeclarationKeys</span>",
       "properties": [],
-      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> <span class=\"hljs-title class_\">CSSStyleDeclarationKeys</span>]?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> }"
-    },
-    {
-      "name": "Args",
-      "title": "<span class=\"hljs-title class_\">Args</span>",
-      "properties": [],
-      "code": "[<span class=\"hljs-attr\">elm</span>: <span class=\"hljs-title class_\">Maybe</span>&lt;<span class=\"hljs-title class_\">Document</span> | <span class=\"hljs-title class_\">HTMLElement</span>&gt;, <span class=\"hljs-attr\">queries</span>: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">string</span>[]]"
-    },
-    {
-      "name": "OneArgs",
-      "title": "<span class=\"hljs-title class_\">OneArgs</span>",
-      "properties": [],
-      "code": "[<span class=\"hljs-attr\">elm</span>: <span class=\"hljs-title class_\">Args</span>[<span class=\"hljs-number\">0</span>], <span class=\"hljs-attr\">query</span>: <span class=\"hljs-built_in\">string</span>]"
+      "code": "{ [<span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">in</span> <span class=\"hljs-title class_\">CSSStyleDeclarationKeys</span> <span class=\"hljs-keyword\">as</span> <span class=\"hljs-variable\">K</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-built_in\">string</span> ? <span class=\"hljs-title class_\">CamelToKebab</span>&lt;<span class=\"hljs-variable\">K</span>&gt;: <span class=\"hljs-built_in\">never</span>]?: <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-built_in\">number</span> }"
     },
     {
       "name": "PositionIndicator",
@@ -2764,18 +2549,6 @@
           "type": "(<span class=\"hljs-attr\">event</span>: <span class=\"hljs-title class_\">ActualEvent</span>&lt;<span class=\"hljs-variable\">E</span>&gt;) =&gt; <span class=\"hljs-built_in\">boolean</span>",
           "optional": true,
           "description": "A method that returns true when the event should trigger\nCombined with `once`, it will only remove the handler when `when()` resolves to true)"
-        }
-      ]
-    },
-    {
-      "name": "AttributeMapping",
-      "title": "<span class=\"hljs-title class_\">AttributeMapping</span> <span class=\"hljs-keyword\">extends</span> <span class=\"hljs-title class_\">Record</span>&lt;<span class=\"hljs-built_in\">string</span>, <span class=\"hljs-built_in\">string</span> | <span class=\"hljs-string\">&#x27;true&#x27;</span>&gt;",
-      "properties": [
-        {
-          "name": "class",
-          "type": "<span class=\"hljs-title class_\">Set</span>&lt;<span class=\"hljs-built_in\">string</span>&gt;",
-          "optional": true,
-          "description": "Class name(s) of the tag"
         }
       ]
     },
@@ -2900,22 +2673,10 @@
       "code": "(<span class=\"hljs-attr\">this</span>: <span class=\"hljs-title class_\">EventSource</span> | <span class=\"hljs-title class_\">EventTarget</span>, <span class=\"hljs-attr\">event</span>: <span class=\"hljs-title class_\">ActualEvent</span>&lt;<span class=\"hljs-variable\">E</span>&gt;) =&gt; <span class=\"hljs-built_in\">unknown</span>"
     },
     {
-      "name": "EventName",
-      "title": "<span class=\"hljs-title class_\">EventName</span>",
-      "properties": [],
-      "code": "keyof <span class=\"hljs-title class_\">DocumentEventMap</span> | <span class=\"hljs-built_in\">string</span>"
-    },
-    {
       "name": "GeneralWindow",
       "title": "<span class=\"hljs-title class_\">GeneralWindow</span>",
       "properties": [],
-      "code": "<span class=\"hljs-title class_\">Window</span> | <span class=\"hljs-variable language_\">window</span>"
-    },
-    {
-      "name": "GlobalWindow",
-      "title": "<span class=\"hljs-title class_\">GlobalWindow</span>",
-      "properties": [],
-      "code": "<span class=\"hljs-title class_\">Window</span> &amp; globalThis"
+      "code": "<span class=\"hljs-title class_\">Window</span> | <span class=\"hljs-keyword\">typeof</span> <span class=\"hljs-variable language_\">window</span>"
     },
     {
       "name": "Size",
